@@ -1,0 +1,363 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{parskip}
+\usepackage{amsmath,amssymb}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{float}
+
+\usepackage[colorlinks=true,
+            linkcolor=blue,
+            citecolor=blue,
+            urlcolor=blue]{hyperref}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  rulecolor=\color{black!30},
+  backgroundcolor=\color{black!3},
+  showstringspaces=false,
+  language=Python,
+}
+
+% Every number below comes from results/ through `analyze.py report`.
+\input{figures/numbers.tex}
+
+\title{COMP580 --- Assignment 2\\[2pt]\large Minwise hashing}
+\author{Yuri Ishitoya (yi10)}
+\date{December 1st, 2026}
+
+\begin{document}
+\maketitle
+
+Code: \url{https://github.com/ishity/comp580_assign2}. The method is implemented in three
+files, \texttt{minhash.py}, \texttt{policy.py} and \texttt{content.py}. The Spartacus harness,
+the datasets and the verifiers are used unmodified.
+
+\section{Implementation}
+
+\subsection{MinHash and LSH (\texttt{minhash.py})}
+
+Text is lower-cased, reduced to alphanumeric word tokens and split into word 3-shingles (a text
+of fewer than three words is one shingle). Each shingle is mapped to a 64-bit integer with
+BLAKE2b and hashed by 128 universal functions $h_i(x) = (a_i x + b_i) \bmod p$ with
+$p = 2^{61}-1$ and $(a_i, b_i)$ drawn from \texttt{random.Random(0)}. Signature component $i$ is
+$\min_x h_i(x)$, and $\hat J(A,B)$ is the fraction of equal components, whose standard error is
+$\sqrt{J(1-J)/128} \le 0.044$; a unit test checks the estimate against exact Jaccard within
+three standard errors. An option masks digit runs to \texttt{0}; it is used only for content
+reuse, because for task identity digits matter (\texttt{E-1042} is not \texttt{E-1043}).
+
+The LSH index splits the signature into $b$ bands of $r$ rows ($br = 128$) and stores one
+dictionary per band. A pair becomes a candidate with probability $1-(1-J^r)^b$. The banding is
+chosen per dataset from the decision threshold (next section): $b=32, r=4$ (S-curve midpoint
+$(1/32)^{1/4} \approx 0.42$) when the threshold is 0.6, and $b=64, r=2$ (midpoint $\approx 0.13$)
+when the threshold is 0, so that paraphrased duplicates with $J \approx 0.2$ are still
+retrieved. Retrieval is wide on purpose. The index proposes candidates and the policy decides.
+
+\subsection{Task-level reuse (\texttt{policy.py})}
+
+\paragraph{Why similarity alone is not enough.} The datasets are built so that the most
+similar previous item is often the wrong one. A docs memo whose status flips from
+\emph{draft} to \emph{effective} keeps about 90\% of its shingles. A hosts request about
+another fleet can be word-for-word identical. Two tickets can differ only in the two sentences
+that decide the resolution. A lexical score cannot see which tokens carry the answer, so reuse
+is decided in three stages, and similarity is only the last one:
+
+\begin{enumerate}
+  \item \textbf{Retrieve.} Every verified item (history records, plus incoming tasks whose
+        agent answer passed \texttt{verify.py}) is indexed by the MinHash signature of its free
+        text. LSH returns the candidates for an incoming task.
+  \item \textbf{Gate.} A candidate survives only if the visible identity fields of the
+        dataset README (``When a previous answer is safe to reuse'') are equal after
+        normalisation. Tickets use product, error code (\texttt{E-1042} = \texttt{e1042}) and
+        platform. Bugs use the exception without module prefix, the top frame (either
+        spelling) and the version series \texttt{major.minor}. Docs use the identifier matched
+        by the published regular expression and the status class (first stem found, in the
+        published scan order). Citations use the five normalised graded values (DOI, title,
+        author (surname, initial) pairs, venue mapped to its first abbreviation through
+        \texttt{db.json}, year). The corpus datasets use scenario (\texttt{FLT1646} =
+        \texttt{FLT-1646}), kind and target.
+  \item \textbf{Threshold.} The gated candidate with the highest $\hat J$ is reused if
+        $\hat J \ge \tau$. Where the gate fields fully determine the answer (docs, citations,
+        corpus datasets) $\tau = 0$. Where a free-text cue also decides it (tickets, bugs)
+        $\tau = 0.6$: above the cue-flip hard negatives (around 0.5) and below cosmetic
+        duplicates (0.65 and up).
+\end{enumerate}
+
+For citations the shingled text is the structured citation rather than the printed
+\texttt{raw} string, because the instructions say the two always agree and the print style
+carries no information. A reused answer is the matched record's answer field, written as
+\texttt{answer.json} (for docs, \texttt{duplicate\_of} is the matched history id). Answers are
+added to the index only after \texttt{verify.py} passes, and reused answers are never added back,
+so a wrong reuse cannot cause a second one. Each decision is logged as one dict: number of
+candidates, number that passed the gate, the best gated match and its $\hat J$, and the most
+similar candidate the gate \emph{rejected}, with the fields that differ. These logs are the
+source of the hard-negative examples in Section~\ref{sec:discussion}.
+
+\subsection{Content-level reuse (\texttt{content.py})}
+
+A \texttt{ContentReuser} lives for one task. It wraps \texttt{read\_file}, \texttt{grep},
+\texttt{bash} and \texttt{list\_files} (never the write tools) and passes the copies to the
+harness as \texttt{extra\_tools}, which replace the core tools of the same name. Every output
+is MinHashed with number masking and compared with the outputs this task has already shown
+\emph{in full}. If the best match has $\hat J \ge 0.8$, the output is replaced by an exact line
+diff against it, in the format the corpus \texttt{INSTRUCTIONS.md} announces:
+
+\begin{lstlisting}[language={}]
+[reuse] read_file(inventory/web-02.txt) is the same as read_file(inventory/web-01.txt), except these lines:
+@@ -3,1 +3,1 @@
+- 3	kernel = 5.15.0-105-generic
++ 3	kernel = 5.15.0-107-generic
+\end{lstlisting}
+
+\texttt{@@ -a,n +b,m @@} replaces $n$ lines of the earlier output at line $a$ by the $m$ lines of
+this output at line $b$, and every other line is identical. Line-numbered \texttt{read\_file}
+output is diffed on the file content, so one inserted line does not shift every later line into
+the diff. A byte-identical output becomes one line, \texttt{[reuse] X is identical to Y}.
+Diff lines are whole lines of the output, so every changed number, identifier and setting
+appears verbatim. The original output is returned unchanged when (i) it is shorter than 200
+characters or is an error, (ii) applying the diff to the earlier output does not rebuild this
+output exactly (checked on every call), (iii) the folded text is at least 70\% of the original
+length, or (iv) the earlier output lies more than $10^6$ characters back, where context
+compaction could have summarised it away. With the 600K-token budget no run reached compaction.
+Only fully shown outputs are referenced, so the model never has to resolve a chain of diffs.
+
+\section{Experimental setup}
+
+\textbf{Datasets.} Eight of the ten: the record-based \texttt{tickets}, \texttt{bugs},
+\texttt{docs}, \texttt{citations} and the corpus-based \texttt{hosts}, \texttt{configs},
+\texttt{code}, \texttt{logs} (\texttt{logs} has the largest files, which makes it the hardest
+case for content reuse). \texttt{threads} and \texttt{revisions} were not used.
+
+\textbf{Agent.} Spartacus with \texttt{gemini-3.5-flash-lite}, the same one-sentence prompt
+(``Read INSTRUCTIONS.md \dots\ write answer.json''), \texttt{max\_turns}=50,
+\texttt{budget\_tokens}=600{,}000, sub-agents disabled (a sub-agent's calls would blur the
+counts) and session persistence off, for all four configurations. Each task runs in a fresh
+temporary directory with exactly the files its \texttt{INSTRUCTIONS.md} lists (never the
+labels). Tasks are processed in \texttt{seq} order, because task reuse can only use answers
+verified earlier in the stream. Seed 0 everywhere (MinHash parameters).
+
+\textbf{Tasks.} The online experiment uses the first \numLimit{} incoming tasks by
+\texttt{seq} of each dataset (\numTasks{} tasks, the same in every configuration). The limit
+comes from the API quota: the free tier allows 500 requests per day per project, the agent
+needs about \numReqPerRun{} requests per task, and the full streams would have taken about three weeks. The
+offline analyses below (threshold sweep and content simulation) use all
+\numOffTasks{} incoming tasks.
+
+\textbf{Metrics.} Accuracy is the fraction of tasks whose \texttt{answer.json} passes
+\texttt{verify.py}. Tool calls, model requests and input tokens are counted from the harness
+events (\texttt{tool\_start}, \texttt{assistant} and its \texttt{usage}). Wall time per task
+includes the MinHash lookup, the agent run with all content processing, and indexing. It
+excludes the verifier and the time spent waiting on a client-side rate limiter that keeps the
+run under the provider's per-minute limit. Wall time also depends on API latency, which varied
+between days, so time differences are indicative only. A reused task counts zero tool calls, requests and tokens. An
+API failure (quota, revoked key) is not a task failure: the task is re-run from scratch.
+
+\section{Results}
+
+\begin{table}[H]
+\centering\small
+\input{figures/table_overall.tex}
+\caption{All \numTasks{} tasks (first \numLimit{} per dataset), totals per configuration.}
+\label{tab:overall}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\input{figures/table_datasets.tex}
+\caption{Per dataset: accuracy, total input tokens and tool calls per task.}
+\label{tab:datasets}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/fig1_efficiency_vs_correctness.pdf}
+\caption{Efficiency vs.\ correctness: one point per dataset and configuration.}
+\label{fig:tradeoff}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_threshold.pdf}
+\caption{Impact of the similarity threshold (offline, all incoming tasks). Correct and wrong
+reuses as $\tau$ varies, with the identity gate (solid) and without it (dashed).}
+\label{fig:threshold}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_datasets.pdf}
+\caption{Input-token reduction relative to the baseline, per dataset.}
+\label{fig:datasets}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_overhead.pdf}
+\caption{Computational overhead vs.\ savings: wall time saved relative to the baseline (bars)
+and total MinHash overhead (markers), log scale.}
+\label{fig:overhead}
+\end{figure}
+
+\textbf{Offline task reuse (all tasks).} At the configured thresholds the policy reuses
+\numOffReused{} of \numOffTasks{} incoming tasks (\numOffRate\%) with \numOffWrong{} wrong
+answers, at \numOffLookupMs{}\,ms per lookup. At the same thresholds but without the gate it
+reuses \numOffNoGateReused{} tasks, \numOffNoGateWrong{} of them wrongly
+(Figure~\ref{fig:threshold}). Here a task that is not reused is indexed with the baseline
+agent's answer when that answer passed, as in the online runner.
+
+\textbf{Offline content reuse.} Reading every file of every scenario once, in sorted order,
+removes \numSimCode\% of the characters in \texttt{code}, \numSimConfigs\% in \texttt{configs},
+\numSimHosts\% in \texttt{hosts} and \numSimLogs\% in \texttt{logs}, at about
+\numSimMsLogs{}\,ms per tool output.
+
+\textbf{Online.} Task reuse alone changes accuracy from \numAccBaseline\% to \numAccTask\% and
+cuts input tokens by \numCutTask\%. Content reuse alone gives \numAccContent\% and
+\numCutContent\%, and both together give \numAccBoth\% and \numCutBoth\%.
+\numReuseWrong{} of the \numReuseTotal{} reused answers in the task and combined runs were wrong.
+At this size one task is 1.25 points of overall accuracy and 10 points of a dataset's accuracy,
+and run-to-run variance is visible. The content run reaches only \numAccContent\%, but its
+wrapper folded an output in just \numOnContentFolded{} of \numOnContentRuns{} runs
+(\numOnContentSaved\% of tool-output characters), and only \numOnContentFailsFolded{} of its
+\numOnContentFails{} failures had any fold. The other failing runs saw exactly the outputs an
+unwrapped tool returns (several wrote an answer after three to five tool calls), so the gap to
+the baseline is variance between agent runs, not an effect of content reuse. Its token
+differences are variance for the same reason. Task reuse is the only change with a systematic
+effect: \numReusedTask{} reused tasks per run, no wrong reuse, and about half the input tokens.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection*{Q1. When is task reuse beneficial?}
+Reuse removes the agent run entirely, so its benefit per hit is the whole cost of a task:
+no tool calls, no model requests, no tokens, a few milliseconds of lookup. It is most valuable
+where (a) duplicates are frequent and (b) identity is visible in structured fields, so a hit can
+be accepted without trusting text similarity. Both hold in the corpus datasets and in docs and
+citations, where the policy uses $\tau = 0$ and still makes no offline mistakes. Re-renderings
+(exact copies, reformatting, reordering) always pass. Paraphrases ($J \approx 0.2$) are found
+only because the banding there is wide. In tickets and bugs a duplicate is accepted only when
+the text also agrees ($\hat J \ge 0.6$), so paraphrased duplicates are given to the agent.
+Reuse also helps more on datasets where the agent is expensive: a bugs task costs the baseline
+\numBaseTokBugs{}K input tokens on average because the agent reads the whole history (hosts:
+\numBaseTokHosts{}K). Online, task reuse answered \numReusedTask{} of \numTasks{} tasks, from
+\numReusedTaskTickets{} in tickets to \numReusedTaskLogs{} in logs, all correctly. Input tokens
+fall most where hits remove expensive runs: bugs \numCutTaskBugs\%, citations
+\numCutTaskCitations\%, docs \numCutTaskDocs\%, logs \numCutTaskLogs\%. They fall least in
+tickets (\numCutTaskTickets\%, one hit) and hosts (\numCutTaskHosts\%: four hits, but hosts tasks
+are cheap and the other runs vary).
+
+\subsection*{Q2. Is high similarity sufficient for safe reuse?}
+No. Three examples from the decision logs (\texttt{results/decisions\_*.jsonl}):
+\begin{itemize}
+  \item \texttt{docs} T-b7e9fb (\emph{POL-534: policy for the Payroll Gateway}, ``is in draft'')
+        has $\hat J = 0.914$ with history H-4b14df, the same policy in force. The gate sees status
+        class \emph{draft} vs.\ \emph{final} and rejects it. The answers are
+        \texttt{policy-draft} and \texttt{policy-final}.
+  \item \texttt{hosts} T-768a1f has $\hat J = 0.93$ with H-8d4acb, the same question about
+        fleet FLT-1038 rather than FLT-1874. The scenario field differs, so the inventory and
+        the answer differ.
+  \item \texttt{tickets} T-a4f2cd and H-f75d23 share product (MeshMail), code (E-3159) and
+        platform (Android), so the gate passes. Only the cue sentences differ: ``less than a
+        gigabyte free on the system drive'' vs.\ ``data folder is on a mapped network share''.
+        The resolutions differ (H-f75d23 is \texttt{R-20}, move the data to a local drive).
+        With $\hat J = 0.555$ it is rejected by $\tau = 0.6$. At $\tau = 0.5$ the policy reuses
+        \numTicketsFiveReused{} tickets offline and \numTicketsFiveWrong{} of them are wrong.
+\end{itemize}
+The gate handles flips in visible fields (platform, scenario, status, frame, any graded citation
+field), whatever their similarity. The threshold handles flips that only the text shows.
+
+\subsection*{Q3. How does the similarity threshold affect performance?}
+Figure~\ref{fig:threshold} shows the trade-off. Without the gate, lowering $\tau$ adds many more
+wrong reuses than correct ones in every dataset, because hard negatives sit at $J = 0.5$--$0.93$,
+above most paraphrased duplicates. With the gate the picture splits in two. Where the fields
+decide the answer, the wrong-reuse curve is flat at zero for every $\tau$, so the best threshold
+is 0, and recall is limited only by LSH retrieval. In tickets the gate is necessary but not
+sufficient: wrong reuses appear below $\tau = 0.6$ (\numTicketsZeroWrong{} at $\tau=0$) and vanish
+at 0.6. Bugs makes no offline mistake at any $\tau$, but its README warns of cue flips, so it
+gets the same 0.6 as tickets at the price of one missed duplicate. One threshold does not fit
+every dataset. The right value depends on how much of the answer the visible fields carry, and
+the LSH banding should follow it.
+
+\subsection*{Q4. When is content-level reuse effective?}
+When a task reads several files generated from one template that differ in a few lines.
+\texttt{code} (adapters copied from one template) is the best case at \numSimCode\% offline,
+followed by \texttt{configs} (\numSimConfigs\%) and \texttt{hosts} (\numSimHosts\%), where the
+diff keeps exactly the drifted version, parameter or setting. It does not help on
+\texttt{logs} (\numSimLogs\%). Log files of one service have similar shingles once numbers are
+masked, but every line differs from the corresponding line of another host (timestamp, host name,
+request id). An exact line diff is therefore as long as the file and the 70\% rule returns the
+original. The diff is correct but useless, and the safety check is what keeps it from costing
+tokens. Record-based datasets have one large file (\texttt{history.jsonl}) that is not repeated,
+so content reuse only fires when the agent re-reads it or repeats a grep. Online the effect is
+small: the wrapper folded an output in \numOnContentFolded{} of \numOnContentRuns{} content-only
+runs and removed \numOnContentSaved\% of tool-output characters (\numOnBothSaved\% in the
+combined run). In the traces we inspected, the agent greps for the relevant line instead of
+reading every file, which is cheaper than any diff. The offline numbers are therefore an upper
+bound, reached only by exhaustive reading. In three online outputs the one-line
+``identical'' message was longer than the output itself, because the label repeated a long bash
+command. This was fixed after the runs (labels are cut to 120 characters, and the 70\% rule now
+also applies to identical outputs); those outputs are included in the numbers above.
+
+\subsection*{Q5. Which optimization is more valuable?}
+Table~\ref{tab:overall} favours task reuse: \numCutTask\% fewer input tokens,
+\numCallCutTask\% fewer tool calls and \numTimeCutTask\% less wall time, at \numAccTask\%
+accuracy (baseline \numAccBaseline\%). For content reuse the same three numbers are
+\numCutContent\%, \numCallCutContent\% and \numTimeCutContent\% (negative: an increase), and as
+shown above they are mostly variance. The combined run keeps the task-reuse savings
+(\numCutBoth\% of input tokens) at \numAccBoth\%. Task reuse removes whole runs and its overhead is negligible
+(\numOverheadTask\,s in total), but it only applies to duplicates and needs a trusted identity
+rule to be safe. Content reuse applies to every run of a corpus task, needs no history, and
+cannot produce a wrong answer by itself because every fold is checked to rebuild the output
+exactly. It can still change what the model does, for example by making it read the diff instead
+of the file. Task reuse is preferable when streams repeat and items have structured
+identities. Content reuse is preferable for exploratory tasks over many near-identical files.
+The two are complementary, and the combined run gets both savings.
+
+\subsection*{Q6. Limitations of MinHash for agents}
+Lexical similarity measures the shape of the text, not what decides the answer. It is high
+for hard negatives that flip one decisive word and low for paraphrases with the same meaning
+(tickets paraphrases sit at $J \approx 0.2$, below the hard negatives at 0.5). That is why the
+policy needs dataset-specific gates, and those gates are hand-written from the READMEs. MinHash
+also ignores order and position, so it cannot tell which shingles matter. On the overhead side,
+a signature costs about 10\,ms per tool output in pure Python. That is small next to a model
+request (seconds), but it is pure cost on outputs that are never folded, as in \texttt{logs}.
+\textbf{Improvement:} make the content layer structure-aware. For logs, diff after masking the
+timestamp and host columns, or summarise repeated lines as templates with counts, keeping
+every value in a separate exact list. For task reuse, learn which spans are decisive (for
+example, weight shingles by how often they differ between history items with different
+answers) so that cue flips score low even when the rest of the text is identical.
+
+\section{Reproducibility}
+
+\begin{lstlisting}[language=bash]
+git clone https://github.com/sahiljoshi515/Assignment2_COMP_580
+git clone https://github.com/sahiljoshi515/Spartacus
+git clone https://github.com/ishity/comp580_assign2 && cd comp580_assign2
+# one KEY=value per line in ~/.config/spartacus/env, e.g. GEMINI_API_KEY=...
+python3.12 -m venv .venv && .venv/bin/pip install matplotlib   # figures only
+python3.12 -m unittest discover tests                          # offline unit tests
+python3.12 analyze.py content-sim                              # offline content simulation
+KEYS="GEMINI_API_KEY GEMINI_API_KEY_3" LIMIT=10 ./run_until_done.sh   # main run, resumable
+python3.12 analyze.py sweep                                    # offline tau x gate sweep
+.venv/bin/python analyze.py report --limit 10                  # tables, figures, numbers.tex
+\end{lstlisting}
+
+\texttt{run\_until\_done.sh} runs each (dataset, configuration) stream through
+\texttt{run\_experiments.py} (one key per group of streams, 14 requests per minute per key,
+resuming after the daily quota resets). A single configuration can be run directly, e.g.\
+\texttt{python3.12 run\_experiments.py --config both --datasets hosts --limit 10 --rpm 14
+--out results/x.jsonl}. The model output is not deterministic, so online numbers vary between
+runs. The MinHash parameters, the offline sweep and the content simulation are deterministic.
+
+\end{document}

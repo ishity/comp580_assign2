@@ -1,0 +1,16 @@
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{Accuracy (\%)} & \multicolumn{4}{c}{Input tokens (K)} & \multicolumn{3}{c}{Tool calls / task} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-12}
+Dataset & base & task & cont. & both & base & task & cont. & both & base & cont. & both \\
+\midrule
+tickets & 100 & 70 & 80 & 90 & 685 & 638 & 865 & 815 & 11.7 & 10.7 & 9.0 \\
+bugs & 100 & 80 & 80 & 80 & 2256 & 862 & 1848 & 538 & 11.2 & 10.9 & 7.3 \\
+docs & 90 & 90 & 90 & 100 & 1006 & 408 & 794 & 325 & 14.7 & 13.7 & 6.9 \\
+citations & 70 & 80 & 90 & 90 & 1678 & 600 & 834 & 820 & 15.7 & 16.0 & 6.7 \\
+hosts & 90 & 100 & 90 & 100 & 395 & 355 & 525 & 219 & 8.4 & 9.0 & 5.7 \\
+configs & 80 & 80 & 50 & 100 & 352 & 280 & 379 & 270 & 9.0 & 8.1 & 5.5 \\
+code & 100 & 80 & 50 & 100 & 959 & 514 & 537 & 693 & 11.1 & 8.5 & 10.7 \\
+logs & 70 & 100 & 70 & 90 & 554 & 238 & 412 & 342 & 8.1 & 7.6 & 4.2 \\
+\bottomrule
+\end{tabular}
