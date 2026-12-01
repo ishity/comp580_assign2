@@ -11,8 +11,8 @@ A reuse decision has three stages, and similarity is only the last of them:
      one answer-deciding slot flipped, and most flips land in these fields.
   3. Threshold. Among gated candidates the one with the highest estimated
      Jaccard is reused if it reaches ``tau``. Where the fields fully decide the
-     answer (corpus datasets, citations) tau is 0: any gated LSH candidate is
-     safe. Where a free-text cue also decides it (tickets, bugs) tau must sit
+     answer (docs, citations, corpus datasets) tau is 0: any gated LSH
+     candidate is safe, and MinHash only finds the candidates. Where a free-text cue also decides it (tickets, bugs) tau must sit
      above the hard-negative band (about 0.5) and below cosmetic duplicates.
 
 Similarity alone is never enough: a docs memo whose status flips from

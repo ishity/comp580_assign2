@@ -11,10 +11,11 @@ Design:
     and (a_i, b_i) drawn from ``random.Random(seed)``. Component i of the
     signature is min over shingles of h_i. The fraction of equal components is
     an unbiased estimate of Jaccard similarity.
-  * LSH splits the 128 components into 32 bands of 4 rows. Two items become
-    candidates when any band matches; the S-curve threshold is about
-    (1/32)^(1/4) = 0.42. Retrieval is deliberately wide: the final decision is
-    made by the caller (policy.py), not by the index.
+  * LSH splits the 128 components into b bands of r rows. Two items become
+    candidates when any band matches; the S-curve midpoint is about (1/b)^(1/r).
+    The default 32 x 4 gives 0.42; policy.py uses 64 x 2 (0.13) where its
+    threshold is 0. Retrieval is deliberately wide: the final decision is made
+    by the caller (policy.py), not by the index.
 """
 
 import hashlib

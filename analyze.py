@@ -2,6 +2,7 @@
 
     python3 analyze.py sweep        # task reuse: tau x gate -> reuse rate and precision
     python3 analyze.py content-sim  # content reuse: every scenario file read once, in order
+    python3 analyze.py heldout      # task reuse on fresh streams from generate.py (other seeds)
     python3 analyze.py report       # table + figures from results/main_*.jsonl
 
 The sweep replays each dataset's incoming stream in seq order. Reused answers
@@ -14,17 +15,25 @@ import argparse
 import glob
 import json
 import os
+import shutil
+import statistics
+import subprocess
 import sys
+import tempfile
 import time
 
 from content import ContentReuser
 from policy import ReusePolicy
+import run_experiments
+from minhash import MinHasher, estimate_jaccard
 from run_experiments import DEFAULT_DATASETS, env_dir, load_tasks, verify
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RESULTS = os.path.join(HERE, "results")
 FIGURES = os.path.join(HERE, "report", "figures")
 TAUS = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+CONTENT_TAUS = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+HELDOUT_SEEDS = [101, 202, 303]
 CONFIG_ORDER = ["baseline", "task", "content", "both"]
 
 
@@ -46,7 +55,7 @@ _verified = {}
 
 
 def graded(dataset, tid, answer, scratch):
-    key = (dataset, tid, json.dumps(answer, sort_keys=True))
+    key = (run_experiments.DATASETS_DIR, dataset, tid, json.dumps(answer, sort_keys=True))
     if key not in _verified:
         path = os.path.join(scratch, "answer.json")
         with open(path, "w", encoding="utf-8") as handle:
@@ -71,8 +80,28 @@ def replay(dataset, tau, use_gate, known, scratch):
     return rows
 
 
+def key_replay(dataset, known, scratch):
+    """Ablation without MinHash: reuse whenever the gate fields equal an indexed item's."""
+    policy = ReusePolicy(dataset, env_dir(dataset))
+    table = {gate: answer for gate, answer in policy.items.values()}  # latest item per key
+    rows = []
+    for task in load_tasks(dataset):
+        gate = policy.spec["gate"](task, policy.venues)
+        answer = table.get(gate)
+        ok = graded(dataset, task["tid"], answer, scratch) if answer is not None else None
+        rows.append({"reused": answer is not None, "correct": ok})
+        if answer is None and (dataset, task["tid"]) in known:
+            table[gate] = known[(dataset, task["tid"])]
+    return rows
+
+
+def tally(rows):
+    reused = [r for r in rows if r["reused"]]
+    good = sum(bool(r["correct"]) for r in reused)
+    return {"tasks": len(rows), "reused": len(reused), "correct": good, "wrong": len(reused) - good}
+
+
 def cmd_sweep(args):
-    import tempfile
     known = baseline_answers()
     out = []
     with tempfile.TemporaryDirectory() as scratch:
@@ -92,29 +121,88 @@ def cmd_sweep(args):
             with open(os.path.join(RESULTS, "decisions_%s.jsonl" % dataset), "w") as handle:
                 for r in rows:
                     handle.write(json.dumps(r) + "\n")
+            # ablation: the gate fields alone as a dictionary key, no MinHash
+            out.append({"dataset": dataset, "gate": "key-only", "tau": None,
+                        **tally(key_replay(dataset, known, scratch))})
     with open(os.path.join(RESULTS, "sweep.json"), "w") as handle:
         json.dump(out, handle, indent=1)
 
 
-def cmd_content_sim(args):
-    """Every scenario: read_file on each file in sorted order, through ContentReuser."""
-    from spartacus.tools import core_tools
+def cmd_heldout(args):
+    """Task reuse on fresh streams made by each dataset's own generate.py with other seeds.
+
+    The provided generator and verifier are copied, unmodified, into a temporary
+    tree. Only the history is indexed (there are no agent answers for these
+    tasks), and every reused answer is graded by the copied verify.py.
+    """
+    source = run_experiments.DATASETS_DIR
     out = []
+    with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as scratch:
+        for seed in args.seeds:
+            tree = os.path.join(root, str(seed), "assignment2")
+            datasets_dir = os.path.join(tree, "datasets")
+            os.makedirs(datasets_dir)
+            shutil.copy(os.path.join(source, "..", "__init__.py"), tree)
+            for name in ("__init__.py", "common.py", "corpus.py"):
+                shutil.copy(os.path.join(source, name), datasets_dir)
+            for dataset in args.datasets:
+                target = os.path.join(datasets_dir, dataset)
+                subprocess.run([sys.executable, os.path.join(source, dataset, "generate.py"),
+                                "--seed", str(seed), "--out", target], check=True, capture_output=True)
+                shutil.copy(os.path.join(source, dataset, "verify.py"), target)
+            run_experiments.DATASETS_DIR = datasets_dir
+            try:
+                for dataset in args.datasets:
+                    for method, rows in (("policy", replay(dataset, None, True, {}, scratch)),
+                                         ("key-only", key_replay(dataset, {}, scratch))):
+                        out.append({"seed": seed, "dataset": dataset, "method": method, **tally(rows)})
+                        print("seed=%d %-9s %-8s %s" % (seed, dataset, method, out[-1]), flush=True)
+            finally:
+                run_experiments.DATASETS_DIR = source
+    with open(os.path.join(RESULTS, "heldout.json"), "w") as handle:
+        json.dump(out, handle, indent=1)
+
+
+def scenario_reads(dataset):
+    """(scenario, [(relative path, read_file output)]) for every scenario, files sorted."""
+    from spartacus.tools import core_tools
+    scen_root = os.path.join(env_dir(dataset), "scenarios")
+    for scen in sorted(os.listdir(scen_root)) if os.path.isdir(scen_root) else []:
+        root = os.path.join(scen_root, scen)
+        read = {t.name: t for t in core_tools(root)}["read_file"]
+        files = sorted(os.path.relpath(os.path.join(b, f), root) for b, _, fs in os.walk(root) for f in fs)
+        yield scen, [(rel, read.run(path=rel)) for rel in files]
+
+
+def cmd_content_sim(args):
+    """Every scenario: read_file on each file in sorted order, through ContentReuser.
+
+    Also the threshold sensitivity (saved characters for each threshold) and, per
+    file, the highest estimated Jaccard to any earlier file of its scenario.
+    """
+    out, sweep, best = [], [], {}
+    hasher = MinHasher()
     for dataset in args.datasets:
-        scen_root = os.path.join(env_dir(dataset), "scenarios")
-        if not os.path.isdir(scen_root):
+        reads = list(scenario_reads(dataset))
+        if not reads:
             continue
-        for scen in sorted(os.listdir(scen_root)):
-            root = os.path.join(scen_root, scen)
+        for scen, outputs in reads:
             reuser = ContentReuser()
-            read = {t.name: t for t in core_tools(root)}["read_file"]
-            files = sorted(os.path.relpath(os.path.join(b, f), root)
-                           for b, _, fs in os.walk(root) for f in fs)
-            for rel in files:
+            for rel, text in outputs:
                 for _ in range(2 if args.reread else 1):
-                    reuser.process("read_file(%s)" % rel, read.run(path=rel))
-            s = reuser.stats
-            out.append({"dataset": dataset, "scenario": scen, "files": len(files), **s})
+                    reuser.process("read_file(%s)" % rel, text)
+            out.append({"dataset": dataset, "scenario": scen, "files": len(outputs), **reuser.stats})
+            sigs = [hasher.text_signature(text, mask_numbers=True) for _, text in outputs]
+            best.setdefault(dataset, []).extend(
+                max(estimate_jaccard(sigs[i], sigs[j]) for j in range(i)) for i in range(1, len(sigs)))
+        for threshold in CONTENT_TAUS:
+            cin = cout = 0
+            for scen, outputs in reads:
+                reuser = ContentReuser(threshold=threshold)
+                for rel, text in outputs:
+                    reuser.process("read_file(%s)" % rel, text)
+                cin, cout = cin + reuser.stats["chars_in"], cout + reuser.stats["chars_out"]
+            sweep.append({"dataset": dataset, "threshold": threshold, "saved": 100.0 * (1 - cout / cin)})
         rows = [r for r in out if r["dataset"] == dataset]
         cin, cout = sum(r["chars_in"] for r in rows), sum(r["chars_out"] for r in rows)
         print("%-9s scenarios=%d files/scn=%.1f chars_in=%d saved=%.1f%% diffed=%d low_savings=%d "
@@ -122,14 +210,34 @@ def cmd_content_sim(args):
                                   100 * (1 - cout / cin), sum(r["diffed"] for r in rows),
                                   sum(r["low_savings"] for r in rows),
                                   1000 * sum(r["seconds"] for r in rows) / sum(r["outputs"] for r in rows)))
+        print("%-9s best earlier-file J: median %.2f max %.2f; saved by threshold: %s" % (
+            dataset, statistics.median(best[dataset]), max(best[dataset]),
+            " ".join("%.1f:%.1f%%" % (r["threshold"], r["saved"]) for r in sweep if r["dataset"] == dataset)))
     with open(os.path.join(RESULTS, "content_sim.json"), "w") as handle:
         json.dump(out, handle, indent=1)
+    with open(os.path.join(RESULTS, "content_sweep.json"), "w") as handle:
+        json.dump({"sweep": sweep, "best_jaccard": {d: {"median": statistics.median(v), "max": max(v)}
+                                                    for d, v in best.items()}}, handle, indent=1)
+
+
+def wilson(passed, n, z=1.96):
+    """95% Wilson score interval for a pass rate, in percent."""
+    if not n:
+        return 0.0, 0.0
+    p = passed / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / (1 + z * z / n)
+    return 100 * (centre - half), 100 * (centre + half)
 
 
 def summarize(rows):
     n = len(rows)
     total = lambda k: sum(r.get(k) or 0 for r in rows)
+    ran = [r for r in rows if not r["reused"]]
     return {"n": n, "acc": 100.0 * sum(r["pass"] for r in rows) / n if n else 0.0,
+            "ci": wilson(sum(r["pass"] for r in rows), n),
+            "ran": len(ran), "ran_pass": sum(r["pass"] for r in ran),
+            "reused_pass": sum(r["pass"] for r in rows if r["reused"]),
             "reused": sum(r["reused"] for r in rows), "tool_calls": total("tool_calls"),
             "requests": total("model_requests"), "input": total("input_tokens"),
             "time": total("wall_time_s"), "overhead": total("minhash_overhead_s"),
@@ -170,26 +278,28 @@ def cmd_report(args):
     cut = lambda c, d, k="input": 100.0 * (1 - S[c][d][k] / S["baseline"][d][k]) if S["baseline"][d][k] else 0.0
 
     # --- tables (LaTeX) ----------------------------------------------------------
-    lines = [r"\begin{tabular}{lrrrrrrr}", r"\toprule",
-             r"Config & Tasks & Acc.\ (\%) & Reused & Tool calls & Requests & Input tokens & Time (s) \\",
-             r"\midrule"]
+    lines = [r"\begin{tabular}{lrrrrrrrr}", r"\toprule",
+             r"Config & Acc.\ (\%) & 95\% CI & Reused (pass) & Agent runs (pass) & Tool calls & Requests"
+             r" & Input tokens & Time (s) \\", r"\midrule"]
     for c in CONFIG_ORDER:
         a = ALL[c]
-        lines.append(r"%s & %d & %.1f & %d & %d & %d & %s & %.0f \\" % (
-            c, a["n"], a["acc"], a["reused"], a["tool_calls"], a["requests"],
-            "{:,}".format(a["input"]), a["time"]))
+        lines.append(r"%s & %.1f & %.0f--%.0f & %d (%d) & %d (%d) & %d & %d & %s & %.0f \\" % (
+            c, a["acc"], a["ci"][0], a["ci"][1], a["reused"], a["reused_pass"], a["ran"], a["ran_pass"],
+            a["tool_calls"], a["requests"], "{:,}".format(a["input"]), a["time"]))
     lines += [r"\bottomrule", r"\end{tabular}"]
     with open(os.path.join(FIGURES, "table_overall.tex"), "w") as handle:
         handle.write("\n".join(lines) + "\n")
-    lines = [r"\begin{tabular}{l" + "rrrr" * 1 + "rrrr" + "rrr" + "}", r"\toprule",
-             r" & \multicolumn{4}{c}{Accuracy (\%)} & \multicolumn{4}{c}{Input tokens (K)} & \multicolumn{3}{c}{Tool calls / task} \\",
-             r"\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-12}",
-             r"Dataset & base & task & cont. & both & base & task & cont. & both & base & cont. & both \\", r"\midrule"]
+    lines = [r"\begin{tabular}{l" + "rrrr" * 4 + "}", r"\toprule",
+             r" & \multicolumn{4}{c}{Accuracy (\%)} & \multicolumn{4}{c}{Input tokens (K)}"
+             r" & \multicolumn{4}{c}{Tool calls / task} & \multicolumn{4}{c}{Time / task (s)} \\",
+             r"\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}\cmidrule(lr){14-17}",
+             r"Dataset" + r" & B & T & C & TC" * 4 + r" \\", r"\midrule"]
     for d in datasets:
-        lines.append(r"%s & %s & %s & %s \\" % (
+        lines.append(r"%s & %s & %s & %s & %s \\" % (
             d, " & ".join("%.0f" % S[c][d]["acc"] for c in CONFIG_ORDER),
             " & ".join("%.0f" % (S[c][d]["input"] / 1000) for c in CONFIG_ORDER),
-            " & ".join("%.1f" % (S[c][d]["tool_calls"] / S[c][d]["n"]) for c in ("baseline", "content", "both"))))
+            " & ".join("%.1f" % (S[c][d]["tool_calls"] / S[c][d]["n"]) for c in CONFIG_ORDER),
+            " & ".join("%.1f" % (S[c][d]["time"] / S[c][d]["n"]) for c in CONFIG_ORDER)))
     lines += [r"\bottomrule", r"\end{tabular}"]
     with open(os.path.join(FIGURES, "table_datasets.tex"), "w") as handle:
         handle.write("\n".join(lines) + "\n")
@@ -260,6 +370,82 @@ def cmd_report(args):
                                                          / sum(r["chars_in"] for r in rows)))
         macros["SimMs" + d.capitalize()] = "%.1f" % (1000 * sum(r["seconds"] for r in rows)
                                                       / sum(r["outputs"] for r in rows))
+    # ablation (gate fields as a dictionary key, no MinHash) and held-out streams
+    held = json.load(open(os.path.join(RESULTS, "heldout.json")))
+    seeds = sorted({r["seed"] for r in held})
+    keyonly = {r["dataset"]: r for r in sweep if r["gate"] == "key-only"}
+    lines = [r"\begin{tabular}{lrrrrrr}", r"\toprule",
+             r" & & \multicolumn{2}{c}{Provided stream} & \multicolumn{2}{c}{Held-out (%d seeds)} \\" % len(seeds),
+             r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}",
+             r"Dataset & $\tau$ & policy & key only & policy & key only \\", r"\midrule"]
+    cell = lambda r: "%d / %d" % (r["reused"], r["wrong"])
+    for d in DEFAULT_DATASETS:
+        h = {m: {k: sum(r[k] for r in held if r["dataset"] == d and r["method"] == m)
+                 for k in ("reused", "wrong")} for m in ("policy", "key-only")}
+        lines.append(r"%s & %.1f & %s & %s & %s & %s \\" % (
+            d, DATASETS[d]["tau"], cell(at(d, True, DATASETS[d]["tau"])), cell(keyonly[d]),
+            cell(h["policy"]), cell(h["key-only"])))
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    with open(os.path.join(FIGURES, "table_ablation.tex"), "w") as handle:
+        handle.write("\n".join(lines) + "\n")
+    macros["HeldSeeds"] = ", ".join(map(str, seeds))
+    for m, name in (("policy", "Policy"), ("key-only", "Key")):
+        for group, sets in (("Gate", [d for d in DEFAULT_DATASETS if DATASETS[d]["tau"] == 0]),
+                            ("Cue", [d for d in DEFAULT_DATASETS if DATASETS[d]["tau"] > 0])):
+            rows = [r for r in held if r["method"] == m and r["dataset"] in sets]
+            macros["Held%s%sReused" % (name, group)] = str(sum(r["reused"] for r in rows))
+            macros["Held%s%sWrong" % (name, group)] = str(sum(r["wrong"] for r in rows))
+    for group, sets in (("Gate", [d for d in DEFAULT_DATASETS if DATASETS[d]["tau"] == 0]),
+                        ("Cue", [d for d in DEFAULT_DATASETS if DATASETS[d]["tau"] > 0])):
+        macros["Off%sReused" % group] = str(sum(at(d, True, DATASETS[d]["tau"])["reused"] for d in sets))
+        macros["OffKey%sReused" % group] = str(sum(keyonly[d]["reused"] for d in sets))
+        macros["OffKey%sWrong" % group] = str(sum(keyonly[d]["wrong"] for d in sets))
+    # content reuse threshold sensitivity and how similar the files really are
+    csweep = json.load(open(os.path.join(RESULTS, "content_sweep.json")))
+    for d, stats in csweep["best_jaccard"].items():
+        macros["BestJMed" + d.capitalize()] = "%.2f" % stats["median"]
+        macros["BestJMax" + d.capitalize()] = "%.2f" % stats["max"]
+    ths = sorted({r["threshold"] for r in csweep["sweep"]})
+    sim_sets = [d for d in DEFAULT_DATASETS if d in csweep["best_jaccard"]]
+    lines = [r"\begin{tabular}{l" + "r" * len(ths) + "}", r"\toprule",
+             r"Dataset & " + " & ".join("%.1f" % t for t in ths) + r" \\", r"\midrule"]
+    for d in sim_sets:
+        by_t = {r["threshold"]: r["saved"] for r in csweep["sweep"] if r["dataset"] == d}
+        lines.append(d + " & " + " & ".join("%.1f" % by_t[t] for t in ths) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    with open(os.path.join(FIGURES, "table_content_threshold.tex"), "w") as handle:
+        handle.write("\n".join(lines) + "\n")
+    for c in CONFIG_ORDER:
+        macros["CiLow" + c.capitalize()], macros["CiHigh" + c.capitalize()] = ("%.0f" % v for v in ALL[c]["ci"])
+        macros["Ran" + c.capitalize()] = str(ALL[c]["ran"])
+        macros["RanPass" + c.capitalize()] = str(ALL[c]["ran_pass"])
+        macros["RanAcc" + c.capitalize()] = "%.1f" % (100.0 * ALL[c]["ran_pass"] / max(1, ALL[c]["ran"]))
+    # API route: the same model was reached through two providers (rows record "route")
+    route_of = lambda r: r.get("route", "gemini")
+    routes = sorted({route_of(r) for c in CONFIG_ORDER for d in datasets for r in by[c][d]})
+    if len(routes) > 1:
+        lines = [r"\begin{tabular}{l" + "rrrrr" * len(routes) + "}", r"\toprule",
+                 " & " + " & ".join(r"\multicolumn{5}{c}{%s}" % r.replace("openrouter", "OpenRouter")
+                                    .replace("gemini", "Google API") for r in routes) + r" \\",
+                 "".join(r"\cmidrule(lr){%d-%d}" % (2 + 5 * i, 6 + 5 * i) for i in range(len(routes))),
+                 "Config" + r" & rows & runs & acc.\ (\%) & s / run & K tok / run" * len(routes) + r" \\",
+                 r"\midrule"]
+        for c in CONFIG_ORDER:
+            cells = []
+            for route in routes:
+                rows = [r for d in datasets for r in by[c][d] if route_of(r) == route]
+                ran = [r for r in rows if not r["reused"]]
+                mean = lambda k: sum(r[k] for r in ran) / len(ran) if ran else 0.0
+                cells.append("%d & %d & %.0f & %.1f & %.0f" % (
+                    len(rows), len(ran), 100.0 * sum(r["pass"] for r in ran) / max(1, len(ran)),
+                    mean("wall_time_s"), mean("input_tokens") / 1000))
+                macros["Route%s%s" % (route.capitalize(), c.capitalize())] = str(len(rows))
+            lines.append(c + " & " + " & ".join(cells) + r" \\")
+        lines += [r"\bottomrule", r"\end{tabular}"]
+        with open(os.path.join(FIGURES, "table_route.tex"), "w") as handle:
+            handle.write("\n".join(lines) + "\n")
+        macros["RouteOther"] = str(sum(route_of(r) != "gemini" for c in CONFIG_ORDER
+                                       for d in datasets for r in by[c][d]))
     with open(os.path.join(FIGURES, "numbers.tex"), "w") as handle:
         for k, v in sorted(macros.items()):
             handle.write("\\newcommand{\\num%s}{%s}\n" % (k, v))
@@ -349,14 +535,16 @@ def cmd_report(args):
 def main():
     sys.path.insert(0, os.environ.get("SPARTACUS_HOME", os.path.join(HERE, "..", "Spartacus")))
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("command", choices=["sweep", "content-sim", "report"])
+    parser.add_argument("command", choices=["sweep", "content-sim", "heldout", "report"])
+    parser.add_argument("--seeds", nargs="+", type=int, default=HELDOUT_SEEDS, help="heldout: generator seeds")
     parser.add_argument("--datasets", nargs="+", default=DEFAULT_DATASETS)
     parser.add_argument("--reread", action="store_true", help="content-sim: read every file twice")
     parser.add_argument("--limit", type=int, default=10, help="report: first N tasks by seq per dataset")
     parser.add_argument("--prefix", default="main_", help="report: results/<prefix><config>.jsonl")
     args = parser.parse_args()
     os.makedirs(RESULTS, exist_ok=True)
-    {"sweep": cmd_sweep, "content-sim": cmd_content_sim, "report": cmd_report}[args.command](args)
+    {"sweep": cmd_sweep, "content-sim": cmd_content_sim, "heldout": cmd_heldout,
+     "report": cmd_report}[args.command](args)
 
 
 if __name__ == "__main__":
