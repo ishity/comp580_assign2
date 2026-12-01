@@ -7,4 +7,7 @@ main.tex
 run_main.sh
 run_until_done.sh
 report/
-results/
+results/logs/
+results/pilot/
+results/smoke/
+results/sweep_log.txt

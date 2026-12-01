@@ -1,0 +1,434 @@
+[
+ {
+  "seed": 101,
+  "dataset": "tickets",
+  "method": "policy",
+  "tasks": 70,
+  "reused": 16,
+  "correct": 16,
+  "wrong": 0
+ },
+ {
+  "seed": 101,
+  "dataset": "tickets",
+  "method": "key-only",
+  "tasks": 70,
+  "reused": 51,
+  "correct": 18,
+  "wrong": 33
+ },
+ {
+  "seed": 101,
+  "dataset": "bugs",
+  "method": "policy",
+  "tasks": 60,
+  "reused": 12,
+  "correct": 12,
+  "wrong": 0
+ },
+ {
+  "seed": 101,
+  "dataset": "bugs",
+  "method": "key-only",
+  "tasks": 60,
+  "reused": 31,
+  "correct": 15,
+  "wrong": 16
+ },
+ {
+  "seed": 101,
+  "dataset": "docs",
+  "method": "policy",
+  "tasks": 60,
+  "reused": 18,
+  "correct": 18,
+  "wrong": 0
+ },
+ {
+  "seed": 101,
+  "dataset": "docs",
+  "method": "key-only",
+  "tasks": 60,
+  "reused": 18,
+  "correct": 18,
+  "wrong": 0
+ },
+ {
+  "seed": 101,
+  "dataset": "citations",
+  "method": "policy",
+  "tasks": 70,
+  "reused": 21,
+  "correct": 21,
+  "wrong": 0
+ },
+ {
+  "seed": 101,
+  "dataset": "citations",
+  "method": "key-only",
+  "tasks": 70,
+  "reused": 21,
+  "correct": 21,
+  "wrong": 0
+ },
+ {
+  "seed": 101,
+  "dataset": "hosts",
+  "method": "policy",
+  "tasks": 40,
+  "reused": 12,
+  "correct": 12,
+  "wrong": 0
+ },
+ {
+  "seed": 101,
+  "dataset": "hosts",
+  "method": "key-only",
+  "tasks": 40,
+  "reused": 13,
+  "correct": 13,
+  "wrong": 0
+ },
+ {
+  "seed": 101,
+  "dataset": "configs",
+  "method": "policy",
+  "tasks": 40,
+  "reused": 13,
+  "correct": 13,
+  "wrong": 0
+ },
+ {
+  "seed": 101,
+  "dataset": "configs",
+  "method": "key-only",
+  "tasks": 40,
+  "reused": 13,
+  "correct": 13,
+  "wrong": 0
+ },
+ {
+  "seed": 101,
+  "dataset": "code",
+  "method": "policy",
+  "tasks": 40,
+  "reused": 12,
+  "correct": 12,
+  "wrong": 0
+ },
+ {
+  "seed": 101,
+  "dataset": "code",
+  "method": "key-only",
+  "tasks": 40,
+  "reused": 13,
+  "correct": 13,
+  "wrong": 0
+ },
+ {
+  "seed": 101,
+  "dataset": "logs",
+  "method": "policy",
+  "tasks": 40,
+  "reused": 13,
+  "correct": 13,
+  "wrong": 0
+ },
+ {
+  "seed": 101,
+  "dataset": "logs",
+  "method": "key-only",
+  "tasks": 40,
+  "reused": 13,
+  "correct": 13,
+  "wrong": 0
+ },
+ {
+  "seed": 202,
+  "dataset": "tickets",
+  "method": "policy",
+  "tasks": 70,
+  "reused": 14,
+  "correct": 14,
+  "wrong": 0
+ },
+ {
+  "seed": 202,
+  "dataset": "tickets",
+  "method": "key-only",
+  "tasks": 70,
+  "reused": 49,
+  "correct": 19,
+  "wrong": 30
+ },
+ {
+  "seed": 202,
+  "dataset": "bugs",
+  "method": "policy",
+  "tasks": 60,
+  "reused": 11,
+  "correct": 11,
+  "wrong": 0
+ },
+ {
+  "seed": 202,
+  "dataset": "bugs",
+  "method": "key-only",
+  "tasks": 60,
+  "reused": 24,
+  "correct": 16,
+  "wrong": 8
+ },
+ {
+  "seed": 202,
+  "dataset": "docs",
+  "method": "policy",
+  "tasks": 60,
+  "reused": 18,
+  "correct": 18,
+  "wrong": 0
+ },
+ {
+  "seed": 202,
+  "dataset": "docs",
+  "method": "key-only",
+  "tasks": 60,
+  "reused": 18,
+  "correct": 18,
+  "wrong": 0
+ },
+ {
+  "seed": 202,
+  "dataset": "citations",
+  "method": "policy",
+  "tasks": 70,
+  "reused": 23,
+  "correct": 23,
+  "wrong": 0
+ },
+ {
+  "seed": 202,
+  "dataset": "citations",
+  "method": "key-only",
+  "tasks": 70,
+  "reused": 23,
+  "correct": 23,
+  "wrong": 0
+ },
+ {
+  "seed": 202,
+  "dataset": "hosts",
+  "method": "policy",
+  "tasks": 40,
+  "reused": 13,
+  "correct": 13,
+  "wrong": 0
+ },
+ {
+  "seed": 202,
+  "dataset": "hosts",
+  "method": "key-only",
+  "tasks": 40,
+  "reused": 13,
+  "correct": 13,
+  "wrong": 0
+ },
+ {
+  "seed": 202,
+  "dataset": "configs",
+  "method": "policy",
+  "tasks": 40,
+  "reused": 13,
+  "correct": 13,
+  "wrong": 0
+ },
+ {
+  "seed": 202,
+  "dataset": "configs",
+  "method": "key-only",
+  "tasks": 40,
+  "reused": 13,
+  "correct": 13,
+  "wrong": 0
+ },
+ {
+  "seed": 202,
+  "dataset": "code",
+  "method": "policy",
+  "tasks": 40,
+  "reused": 13,
+  "correct": 13,
+  "wrong": 0
+ },
+ {
+  "seed": 202,
+  "dataset": "code",
+  "method": "key-only",
+  "tasks": 40,
+  "reused": 13,
+  "correct": 13,
+  "wrong": 0
+ },
+ {
+  "seed": 202,
+  "dataset": "logs",
+  "method": "policy",
+  "tasks": 40,
+  "reused": 13,
+  "correct": 13,
+  "wrong": 0
+ },
+ {
+  "seed": 202,
+  "dataset": "logs",
+  "method": "key-only",
+  "tasks": 40,
+  "reused": 13,
+  "correct": 13,
+  "wrong": 0
+ },
+ {
+  "seed": 303,
+  "dataset": "tickets",
+  "method": "policy",
+  "tasks": 70,
+  "reused": 18,
+  "correct": 17,
+  "wrong": 1
+ },
+ {
+  "seed": 303,
+  "dataset": "tickets",
+  "method": "key-only",
+  "tasks": 70,
+  "reused": 49,
+  "correct": 15,
+  "wrong": 34
+ },
+ {
+  "seed": 303,
+  "dataset": "bugs",
+  "method": "policy",
+  "tasks": 60,
+  "reused": 12,
+  "correct": 12,
+  "wrong": 0
+ },
+ {
+  "seed": 303,
+  "dataset": "bugs",
+  "method": "key-only",
+  "tasks": 60,
+  "reused": 31,
+  "correct": 18,
+  "wrong": 13
+ },
+ {
+  "seed": 303,
+  "dataset": "docs",
+  "method": "policy",
+  "tasks": 60,
+  "reused": 20,
+  "correct": 20,
+  "wrong": 0
+ },
+ {
+  "seed": 303,
+  "dataset": "docs",
+  "method": "key-only",
+  "tasks": 60,
+  "reused": 20,
+  "correct": 20,
+  "wrong": 0
+ },
+ {
+  "seed": 303,
+  "dataset": "citations",
+  "method": "policy",
+  "tasks": 70,
+  "reused": 23,
+  "correct": 23,
+  "wrong": 0
+ },
+ {
+  "seed": 303,
+  "dataset": "citations",
+  "method": "key-only",
+  "tasks": 70,
+  "reused": 23,
+  "correct": 23,
+  "wrong": 0
+ },
+ {
+  "seed": 303,
+  "dataset": "hosts",
+  "method": "policy",
+  "tasks": 40,
+  "reused": 12,
+  "correct": 12,
+  "wrong": 0
+ },
+ {
+  "seed": 303,
+  "dataset": "hosts",
+  "method": "key-only",
+  "tasks": 40,
+  "reused": 12,
+  "correct": 12,
+  "wrong": 0
+ },
+ {
+  "seed": 303,
+  "dataset": "configs",
+  "method": "policy",
+  "tasks": 40,
+  "reused": 11,
+  "correct": 11,
+  "wrong": 0
+ },
+ {
+  "seed": 303,
+  "dataset": "configs",
+  "method": "key-only",
+  "tasks": 40,
+  "reused": 12,
+  "correct": 12,
+  "wrong": 0
+ },
+ {
+  "seed": 303,
+  "dataset": "code",
+  "method": "policy",
+  "tasks": 40,
+  "reused": 12,
+  "correct": 12,
+  "wrong": 0
+ },
+ {
+  "seed": 303,
+  "dataset": "code",
+  "method": "key-only",
+  "tasks": 40,
+  "reused": 12,
+  "correct": 12,
+  "wrong": 0
+ },
+ {
+  "seed": 303,
+  "dataset": "logs",
+  "method": "policy",
+  "tasks": 40,
+  "reused": 11,
+  "correct": 11,
+  "wrong": 0
+ },
+ {
+  "seed": 303,
+  "dataset": "logs",
+  "method": "key-only",
+  "tasks": 40,
+  "reused": 12,
+  "correct": 12,
+  "wrong": 0
+ }
+]

@@ -1,0 +1,162 @@
+{
+ "sweep": [
+  {
+   "dataset": "hosts",
+   "threshold": 0.3,
+   "saved": 30.230950924917643
+  },
+  {
+   "dataset": "hosts",
+   "threshold": 0.4,
+   "saved": 30.230950924917643
+  },
+  {
+   "dataset": "hosts",
+   "threshold": 0.5,
+   "saved": 30.230950924917643
+  },
+  {
+   "dataset": "hosts",
+   "threshold": 0.6,
+   "saved": 30.230950924917643
+  },
+  {
+   "dataset": "hosts",
+   "threshold": 0.7,
+   "saved": 30.230950924917643
+  },
+  {
+   "dataset": "hosts",
+   "threshold": 0.8,
+   "saved": 30.230950924917643
+  },
+  {
+   "dataset": "hosts",
+   "threshold": 0.9,
+   "saved": 30.230950924917643
+  },
+  {
+   "dataset": "configs",
+   "threshold": 0.3,
+   "saved": 42.91460369116713
+  },
+  {
+   "dataset": "configs",
+   "threshold": 0.4,
+   "saved": 42.91460369116713
+  },
+  {
+   "dataset": "configs",
+   "threshold": 0.5,
+   "saved": 42.91460369116713
+  },
+  {
+   "dataset": "configs",
+   "threshold": 0.6,
+   "saved": 42.91460369116713
+  },
+  {
+   "dataset": "configs",
+   "threshold": 0.7,
+   "saved": 42.91460369116713
+  },
+  {
+   "dataset": "configs",
+   "threshold": 0.8,
+   "saved": 42.695108899001944
+  },
+  {
+   "dataset": "configs",
+   "threshold": 0.9,
+   "saved": 26.172741748823125
+  },
+  {
+   "dataset": "code",
+   "threshold": 0.3,
+   "saved": 57.3629778613766
+  },
+  {
+   "dataset": "code",
+   "threshold": 0.4,
+   "saved": 57.3629778613766
+  },
+  {
+   "dataset": "code",
+   "threshold": 0.5,
+   "saved": 57.3629778613766
+  },
+  {
+   "dataset": "code",
+   "threshold": 0.6,
+   "saved": 57.3629778613766
+  },
+  {
+   "dataset": "code",
+   "threshold": 0.7,
+   "saved": 57.3629778613766
+  },
+  {
+   "dataset": "code",
+   "threshold": 0.8,
+   "saved": 57.3629778613766
+  },
+  {
+   "dataset": "code",
+   "threshold": 0.9,
+   "saved": 20.16893221519179
+  },
+  {
+   "dataset": "logs",
+   "threshold": 0.3,
+   "saved": 0.0
+  },
+  {
+   "dataset": "logs",
+   "threshold": 0.4,
+   "saved": 0.0
+  },
+  {
+   "dataset": "logs",
+   "threshold": 0.5,
+   "saved": 0.0
+  },
+  {
+   "dataset": "logs",
+   "threshold": 0.6,
+   "saved": 0.0
+  },
+  {
+   "dataset": "logs",
+   "threshold": 0.7,
+   "saved": 0.0
+  },
+  {
+   "dataset": "logs",
+   "threshold": 0.8,
+   "saved": 0.0
+  },
+  {
+   "dataset": "logs",
+   "threshold": 0.9,
+   "saved": 0.0
+  }
+ ],
+ "best_jaccard": {
+  "hosts": {
+   "median": 1.0,
+   "max": 1.0
+  },
+  "configs": {
+   "median": 0.9140625,
+   "max": 0.96875
+  },
+  "code": {
+   "median": 0.8671875,
+   "max": 0.921875
+  },
+  "logs": {
+   "median": 0.3984375,
+   "max": 0.4921875
+  }
+ }
+}

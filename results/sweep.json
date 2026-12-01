@@ -1,0 +1,1674 @@
+[
+ {
+  "dataset": "tickets",
+  "gate": true,
+  "tau": 0.0,
+  "tasks": 70,
+  "reused": 23,
+  "correct": 16,
+  "wrong": 7,
+  "mean_lookup_ms": 2.2741006022053107
+ },
+ {
+  "dataset": "tickets",
+  "gate": true,
+  "tau": 0.1,
+  "tasks": 70,
+  "reused": 23,
+  "correct": 16,
+  "wrong": 7,
+  "mean_lookup_ms": 2.3072515880422935
+ },
+ {
+  "dataset": "tickets",
+  "gate": true,
+  "tau": 0.2,
+  "tasks": 70,
+  "reused": 23,
+  "correct": 16,
+  "wrong": 7,
+  "mean_lookup_ms": 2.311223346207823
+ },
+ {
+  "dataset": "tickets",
+  "gate": true,
+  "tau": 0.3,
+  "tasks": 70,
+  "reused": 21,
+  "correct": 15,
+  "wrong": 6,
+  "mean_lookup_ms": 2.2146821820310185
+ },
+ {
+  "dataset": "tickets",
+  "gate": true,
+  "tau": 0.4,
+  "tasks": 70,
+  "reused": 21,
+  "correct": 15,
+  "wrong": 6,
+  "mean_lookup_ms": 2.21035202432956
+ },
+ {
+  "dataset": "tickets",
+  "gate": true,
+  "tau": 0.5,
+  "tasks": 70,
+  "reused": 19,
+  "correct": 15,
+  "wrong": 4,
+  "mean_lookup_ms": 2.2456954632486616
+ },
+ {
+  "dataset": "tickets",
+  "gate": true,
+  "tau": 0.6,
+  "tasks": 70,
+  "reused": 16,
+  "correct": 16,
+  "wrong": 0,
+  "mean_lookup_ms": 2.2054019117993966
+ },
+ {
+  "dataset": "tickets",
+  "gate": true,
+  "tau": 0.7,
+  "tasks": 70,
+  "reused": 11,
+  "correct": 11,
+  "wrong": 0,
+  "mean_lookup_ms": 2.2299883354987418
+ },
+ {
+  "dataset": "tickets",
+  "gate": true,
+  "tau": 0.8,
+  "tasks": 70,
+  "reused": 10,
+  "correct": 10,
+  "wrong": 0,
+  "mean_lookup_ms": 2.2458314230399474
+ },
+ {
+  "dataset": "tickets",
+  "gate": true,
+  "tau": 0.9,
+  "tasks": 70,
+  "reused": 9,
+  "correct": 9,
+  "wrong": 0,
+  "mean_lookup_ms": 2.2405989335051606
+ },
+ {
+  "dataset": "tickets",
+  "gate": false,
+  "tau": 0.0,
+  "tasks": 70,
+  "reused": 38,
+  "correct": 23,
+  "wrong": 15,
+  "mean_lookup_ms": 2.280032355338335
+ },
+ {
+  "dataset": "tickets",
+  "gate": false,
+  "tau": 0.1,
+  "tasks": 70,
+  "reused": 38,
+  "correct": 23,
+  "wrong": 15,
+  "mean_lookup_ms": 2.2067129611968994
+ },
+ {
+  "dataset": "tickets",
+  "gate": false,
+  "tau": 0.2,
+  "tasks": 70,
+  "reused": 37,
+  "correct": 23,
+  "wrong": 14,
+  "mean_lookup_ms": 2.200056718928473
+ },
+ {
+  "dataset": "tickets",
+  "gate": false,
+  "tau": 0.3,
+  "tasks": 70,
+  "reused": 30,
+  "correct": 19,
+  "wrong": 11,
+  "mean_lookup_ms": 2.2035084797867706
+ },
+ {
+  "dataset": "tickets",
+  "gate": false,
+  "tau": 0.4,
+  "tasks": 70,
+  "reused": 26,
+  "correct": 15,
+  "wrong": 11,
+  "mean_lookup_ms": 2.2071643200303828
+ },
+ {
+  "dataset": "tickets",
+  "gate": false,
+  "tau": 0.5,
+  "tasks": 70,
+  "reused": 25,
+  "correct": 15,
+  "wrong": 10,
+  "mean_lookup_ms": 2.228106651455164
+ },
+ {
+  "dataset": "tickets",
+  "gate": false,
+  "tau": 0.6,
+  "tasks": 70,
+  "reused": 22,
+  "correct": 16,
+  "wrong": 6,
+  "mean_lookup_ms": 2.2158669706966196
+ },
+ {
+  "dataset": "tickets",
+  "gate": false,
+  "tau": 0.7,
+  "tasks": 70,
+  "reused": 16,
+  "correct": 11,
+  "wrong": 5,
+  "mean_lookup_ms": 2.2112172762198106
+ },
+ {
+  "dataset": "tickets",
+  "gate": false,
+  "tau": 0.8,
+  "tasks": 70,
+  "reused": 12,
+  "correct": 10,
+  "wrong": 2,
+  "mean_lookup_ms": 2.2980805220348492
+ },
+ {
+  "dataset": "tickets",
+  "gate": false,
+  "tau": 0.9,
+  "tasks": 70,
+  "reused": 9,
+  "correct": 9,
+  "wrong": 0,
+  "mean_lookup_ms": 2.2124125888305053
+ },
+ {
+  "dataset": "tickets",
+  "gate": "key-only",
+  "tau": null,
+  "tasks": 70,
+  "reused": 49,
+  "correct": 14,
+  "wrong": 35
+ },
+ {
+  "dataset": "bugs",
+  "gate": true,
+  "tau": 0.0,
+  "tasks": 60,
+  "reused": 17,
+  "correct": 17,
+  "wrong": 0,
+  "mean_lookup_ms": 4.054247572397192
+ },
+ {
+  "dataset": "bugs",
+  "gate": true,
+  "tau": 0.1,
+  "tasks": 60,
+  "reused": 17,
+  "correct": 17,
+  "wrong": 0,
+  "mean_lookup_ms": 3.877976816147566
+ },
+ {
+  "dataset": "bugs",
+  "gate": true,
+  "tau": 0.2,
+  "tasks": 60,
+  "reused": 17,
+  "correct": 17,
+  "wrong": 0,
+  "mean_lookup_ms": 3.875352473308643
+ },
+ {
+  "dataset": "bugs",
+  "gate": true,
+  "tau": 0.3,
+  "tasks": 60,
+  "reused": 17,
+  "correct": 17,
+  "wrong": 0,
+  "mean_lookup_ms": 3.8117498314628997
+ },
+ {
+  "dataset": "bugs",
+  "gate": true,
+  "tau": 0.4,
+  "tasks": 60,
+  "reused": 16,
+  "correct": 16,
+  "wrong": 0,
+  "mean_lookup_ms": 3.9456180296838284
+ },
+ {
+  "dataset": "bugs",
+  "gate": true,
+  "tau": 0.5,
+  "tasks": 60,
+  "reused": 16,
+  "correct": 16,
+  "wrong": 0,
+  "mean_lookup_ms": 3.923425435399016
+ },
+ {
+  "dataset": "bugs",
+  "gate": true,
+  "tau": 0.6,
+  "tasks": 60,
+  "reused": 16,
+  "correct": 16,
+  "wrong": 0,
+  "mean_lookup_ms": 3.8928114188214145
+ },
+ {
+  "dataset": "bugs",
+  "gate": true,
+  "tau": 0.7,
+  "tasks": 60,
+  "reused": 14,
+  "correct": 14,
+  "wrong": 0,
+  "mean_lookup_ms": 3.835378106062611
+ },
+ {
+  "dataset": "bugs",
+  "gate": true,
+  "tau": 0.8,
+  "tasks": 60,
+  "reused": 12,
+  "correct": 12,
+  "wrong": 0,
+  "mean_lookup_ms": 3.977475455030799
+ },
+ {
+  "dataset": "bugs",
+  "gate": true,
+  "tau": 0.9,
+  "tasks": 60,
+  "reused": 9,
+  "correct": 9,
+  "wrong": 0,
+  "mean_lookup_ms": 3.934547662114104
+ },
+ {
+  "dataset": "bugs",
+  "gate": false,
+  "tau": 0.0,
+  "tasks": 60,
+  "reused": 36,
+  "correct": 16,
+  "wrong": 20,
+  "mean_lookup_ms": 3.9927427967389426
+ },
+ {
+  "dataset": "bugs",
+  "gate": false,
+  "tau": 0.1,
+  "tasks": 60,
+  "reused": 36,
+  "correct": 16,
+  "wrong": 20,
+  "mean_lookup_ms": 3.7924883576730886
+ },
+ {
+  "dataset": "bugs",
+  "gate": false,
+  "tau": 0.2,
+  "tasks": 60,
+  "reused": 32,
+  "correct": 17,
+  "wrong": 15,
+  "mean_lookup_ms": 3.9723497815430164
+ },
+ {
+  "dataset": "bugs",
+  "gate": false,
+  "tau": 0.3,
+  "tasks": 60,
+  "reused": 26,
+  "correct": 17,
+  "wrong": 9,
+  "mean_lookup_ms": 3.8391797027240195
+ },
+ {
+  "dataset": "bugs",
+  "gate": false,
+  "tau": 0.4,
+  "tasks": 60,
+  "reused": 24,
+  "correct": 16,
+  "wrong": 8,
+  "mean_lookup_ms": 3.8376730401068926
+ },
+ {
+  "dataset": "bugs",
+  "gate": false,
+  "tau": 0.5,
+  "tasks": 60,
+  "reused": 23,
+  "correct": 16,
+  "wrong": 7,
+  "mean_lookup_ms": 3.866209307064613
+ },
+ {
+  "dataset": "bugs",
+  "gate": false,
+  "tau": 0.6,
+  "tasks": 60,
+  "reused": 23,
+  "correct": 16,
+  "wrong": 7,
+  "mean_lookup_ms": 3.8316722804059586
+ },
+ {
+  "dataset": "bugs",
+  "gate": false,
+  "tau": 0.7,
+  "tasks": 60,
+  "reused": 21,
+  "correct": 14,
+  "wrong": 7,
+  "mean_lookup_ms": 3.8175862437735
+ },
+ {
+  "dataset": "bugs",
+  "gate": false,
+  "tau": 0.8,
+  "tasks": 60,
+  "reused": 15,
+  "correct": 12,
+  "wrong": 3,
+  "mean_lookup_ms": 3.797901545961698
+ },
+ {
+  "dataset": "bugs",
+  "gate": false,
+  "tau": 0.9,
+  "tasks": 60,
+  "reused": 10,
+  "correct": 9,
+  "wrong": 1,
+  "mean_lookup_ms": 3.783147440602382
+ },
+ {
+  "dataset": "bugs",
+  "gate": "key-only",
+  "tau": null,
+  "tasks": 60,
+  "reused": 30,
+  "correct": 23,
+  "wrong": 7
+ },
+ {
+  "dataset": "docs",
+  "gate": true,
+  "tau": 0.0,
+  "tasks": 60,
+  "reused": 22,
+  "correct": 22,
+  "wrong": 0,
+  "mean_lookup_ms": 3.908837136502067
+ },
+ {
+  "dataset": "docs",
+  "gate": true,
+  "tau": 0.1,
+  "tasks": 60,
+  "reused": 22,
+  "correct": 22,
+  "wrong": 0,
+  "mean_lookup_ms": 3.7027786330630383
+ },
+ {
+  "dataset": "docs",
+  "gate": true,
+  "tau": 0.2,
+  "tasks": 60,
+  "reused": 22,
+  "correct": 22,
+  "wrong": 0,
+  "mean_lookup_ms": 3.679104056209326
+ },
+ {
+  "dataset": "docs",
+  "gate": true,
+  "tau": 0.3,
+  "tasks": 60,
+  "reused": 21,
+  "correct": 21,
+  "wrong": 0,
+  "mean_lookup_ms": 3.9136285427957773
+ },
+ {
+  "dataset": "docs",
+  "gate": true,
+  "tau": 0.4,
+  "tasks": 60,
+  "reused": 17,
+  "correct": 17,
+  "wrong": 0,
+  "mean_lookup_ms": 3.9676853455603123
+ },
+ {
+  "dataset": "docs",
+  "gate": true,
+  "tau": 0.5,
+  "tasks": 60,
+  "reused": 16,
+  "correct": 16,
+  "wrong": 0,
+  "mean_lookup_ms": 3.961137387280663
+ },
+ {
+  "dataset": "docs",
+  "gate": true,
+  "tau": 0.6,
+  "tasks": 60,
+  "reused": 16,
+  "correct": 16,
+  "wrong": 0,
+  "mean_lookup_ms": 3.7074853821347156
+ },
+ {
+  "dataset": "docs",
+  "gate": true,
+  "tau": 0.7,
+  "tasks": 60,
+  "reused": 14,
+  "correct": 14,
+  "wrong": 0,
+  "mean_lookup_ms": 3.6460903317977986
+ },
+ {
+  "dataset": "docs",
+  "gate": true,
+  "tau": 0.8,
+  "tasks": 60,
+  "reused": 12,
+  "correct": 12,
+  "wrong": 0,
+  "mean_lookup_ms": 3.672410019983848
+ },
+ {
+  "dataset": "docs",
+  "gate": true,
+  "tau": 0.9,
+  "tasks": 60,
+  "reused": 11,
+  "correct": 11,
+  "wrong": 0,
+  "mean_lookup_ms": 3.6969967962553105
+ },
+ {
+  "dataset": "docs",
+  "gate": false,
+  "tau": 0.0,
+  "tasks": 60,
+  "reused": 60,
+  "correct": 19,
+  "wrong": 41,
+  "mean_lookup_ms": 3.910320314268271
+ },
+ {
+  "dataset": "docs",
+  "gate": false,
+  "tau": 0.1,
+  "tasks": 60,
+  "reused": 60,
+  "correct": 19,
+  "wrong": 41,
+  "mean_lookup_ms": 3.7340133916586637
+ },
+ {
+  "dataset": "docs",
+  "gate": false,
+  "tau": 0.2,
+  "tasks": 60,
+  "reused": 56,
+  "correct": 22,
+  "wrong": 34,
+  "mean_lookup_ms": 3.7383308789382377
+ },
+ {
+  "dataset": "docs",
+  "gate": false,
+  "tau": 0.3,
+  "tasks": 60,
+  "reused": 34,
+  "correct": 21,
+  "wrong": 13,
+  "mean_lookup_ms": 3.916054436316093
+ },
+ {
+  "dataset": "docs",
+  "gate": false,
+  "tau": 0.4,
+  "tasks": 60,
+  "reused": 28,
+  "correct": 17,
+  "wrong": 11,
+  "mean_lookup_ms": 3.7722726042071977
+ },
+ {
+  "dataset": "docs",
+  "gate": false,
+  "tau": 0.5,
+  "tasks": 60,
+  "reused": 26,
+  "correct": 16,
+  "wrong": 10,
+  "mean_lookup_ms": 3.6797231063246727
+ },
+ {
+  "dataset": "docs",
+  "gate": false,
+  "tau": 0.6,
+  "tasks": 60,
+  "reused": 26,
+  "correct": 16,
+  "wrong": 10,
+  "mean_lookup_ms": 3.8383457344025373
+ },
+ {
+  "dataset": "docs",
+  "gate": false,
+  "tau": 0.7,
+  "tasks": 60,
+  "reused": 24,
+  "correct": 14,
+  "wrong": 10,
+  "mean_lookup_ms": 3.8787988169739642
+ },
+ {
+  "dataset": "docs",
+  "gate": false,
+  "tau": 0.8,
+  "tasks": 60,
+  "reused": 22,
+  "correct": 12,
+  "wrong": 10,
+  "mean_lookup_ms": 3.7861461751163006
+ },
+ {
+  "dataset": "docs",
+  "gate": false,
+  "tau": 0.9,
+  "tasks": 60,
+  "reused": 14,
+  "correct": 11,
+  "wrong": 3,
+  "mean_lookup_ms": 3.681443026289344
+ },
+ {
+  "dataset": "docs",
+  "gate": "key-only",
+  "tau": null,
+  "tasks": 60,
+  "reused": 22,
+  "correct": 22,
+  "wrong": 0
+ },
+ {
+  "dataset": "citations",
+  "gate": true,
+  "tau": 0.0,
+  "tasks": 70,
+  "reused": 24,
+  "correct": 24,
+  "wrong": 0,
+  "mean_lookup_ms": 0.719146869544472
+ },
+ {
+  "dataset": "citations",
+  "gate": true,
+  "tau": 0.1,
+  "tasks": 70,
+  "reused": 24,
+  "correct": 24,
+  "wrong": 0,
+  "mean_lookup_ms": 0.6670581176877022
+ },
+ {
+  "dataset": "citations",
+  "gate": true,
+  "tau": 0.2,
+  "tasks": 70,
+  "reused": 24,
+  "correct": 24,
+  "wrong": 0,
+  "mean_lookup_ms": 0.6566210516861507
+ },
+ {
+  "dataset": "citations",
+  "gate": true,
+  "tau": 0.3,
+  "tasks": 70,
+  "reused": 23,
+  "correct": 23,
+  "wrong": 0,
+  "mean_lookup_ms": 0.6725183155919824
+ },
+ {
+  "dataset": "citations",
+  "gate": true,
+  "tau": 0.4,
+  "tasks": 70,
+  "reused": 23,
+  "correct": 23,
+  "wrong": 0,
+  "mean_lookup_ms": 0.6582325058323997
+ },
+ {
+  "dataset": "citations",
+  "gate": true,
+  "tau": 0.5,
+  "tasks": 70,
+  "reused": 22,
+  "correct": 22,
+  "wrong": 0,
+  "mean_lookup_ms": 0.6650830619037151
+ },
+ {
+  "dataset": "citations",
+  "gate": true,
+  "tau": 0.6,
+  "tasks": 70,
+  "reused": 18,
+  "correct": 18,
+  "wrong": 0,
+  "mean_lookup_ms": 0.6923055276274681
+ },
+ {
+  "dataset": "citations",
+  "gate": true,
+  "tau": 0.7,
+  "tasks": 70,
+  "reused": 18,
+  "correct": 18,
+  "wrong": 0,
+  "mean_lookup_ms": 0.6577902074371066
+ },
+ {
+  "dataset": "citations",
+  "gate": true,
+  "tau": 0.8,
+  "tasks": 70,
+  "reused": 18,
+  "correct": 18,
+  "wrong": 0,
+  "mean_lookup_ms": 0.656596345028707
+ },
+ {
+  "dataset": "citations",
+  "gate": true,
+  "tau": 0.9,
+  "tasks": 70,
+  "reused": 18,
+  "correct": 18,
+  "wrong": 0,
+  "mean_lookup_ms": 0.7186814610447202
+ },
+ {
+  "dataset": "citations",
+  "gate": false,
+  "tau": 0.0,
+  "tasks": 70,
+  "reused": 64,
+  "correct": 25,
+  "wrong": 39,
+  "mean_lookup_ms": 0.7495095953345299
+ },
+ {
+  "dataset": "citations",
+  "gate": false,
+  "tau": 0.1,
+  "tasks": 70,
+  "reused": 60,
+  "correct": 25,
+  "wrong": 35,
+  "mean_lookup_ms": 0.6626367568969727
+ },
+ {
+  "dataset": "citations",
+  "gate": false,
+  "tau": 0.2,
+  "tasks": 70,
+  "reused": 55,
+  "correct": 25,
+  "wrong": 30,
+  "mean_lookup_ms": 0.6559925153851509
+ },
+ {
+  "dataset": "citations",
+  "gate": false,
+  "tau": 0.3,
+  "tasks": 70,
+  "reused": 49,
+  "correct": 25,
+  "wrong": 24,
+  "mean_lookup_ms": 0.6638430058956146
+ },
+ {
+  "dataset": "citations",
+  "gate": false,
+  "tau": 0.4,
+  "tasks": 70,
+  "reused": 44,
+  "correct": 24,
+  "wrong": 20,
+  "mean_lookup_ms": 0.6646124513021537
+ },
+ {
+  "dataset": "citations",
+  "gate": false,
+  "tau": 0.5,
+  "tasks": 70,
+  "reused": 41,
+  "correct": 23,
+  "wrong": 18,
+  "mean_lookup_ms": 0.6569746748677322
+ },
+ {
+  "dataset": "citations",
+  "gate": false,
+  "tau": 0.6,
+  "tasks": 70,
+  "reused": 34,
+  "correct": 19,
+  "wrong": 15,
+  "mean_lookup_ms": 0.6795308685728482
+ },
+ {
+  "dataset": "citations",
+  "gate": false,
+  "tau": 0.7,
+  "tasks": 70,
+  "reused": 33,
+  "correct": 19,
+  "wrong": 14,
+  "mean_lookup_ms": 0.6697570638997214
+ },
+ {
+  "dataset": "citations",
+  "gate": false,
+  "tau": 0.8,
+  "tasks": 70,
+  "reused": 30,
+  "correct": 19,
+  "wrong": 11,
+  "mean_lookup_ms": 0.6661488807627133
+ },
+ {
+  "dataset": "citations",
+  "gate": false,
+  "tau": 0.9,
+  "tasks": 70,
+  "reused": 20,
+  "correct": 18,
+  "wrong": 2,
+  "mean_lookup_ms": 0.668608197676284
+ },
+ {
+  "dataset": "citations",
+  "gate": "key-only",
+  "tau": null,
+  "tasks": 70,
+  "reused": 24,
+  "correct": 24,
+  "wrong": 0
+ },
+ {
+  "dataset": "hosts",
+  "gate": true,
+  "tau": 0.0,
+  "tasks": 40,
+  "reused": 15,
+  "correct": 15,
+  "wrong": 0,
+  "mean_lookup_ms": 1.6445862362161279
+ },
+ {
+  "dataset": "hosts",
+  "gate": true,
+  "tau": 0.1,
+  "tasks": 40,
+  "reused": 15,
+  "correct": 15,
+  "wrong": 0,
+  "mean_lookup_ms": 1.4886875171214342
+ },
+ {
+  "dataset": "hosts",
+  "gate": true,
+  "tau": 0.2,
+  "tasks": 40,
+  "reused": 14,
+  "correct": 14,
+  "wrong": 0,
+  "mean_lookup_ms": 1.4696478843688965
+ },
+ {
+  "dataset": "hosts",
+  "gate": true,
+  "tau": 0.3,
+  "tasks": 40,
+  "reused": 12,
+  "correct": 12,
+  "wrong": 0,
+  "mean_lookup_ms": 1.4898788882419467
+ },
+ {
+  "dataset": "hosts",
+  "gate": true,
+  "tau": 0.4,
+  "tasks": 40,
+  "reused": 12,
+  "correct": 12,
+  "wrong": 0,
+  "mean_lookup_ms": 1.4949774602428079
+ },
+ {
+  "dataset": "hosts",
+  "gate": true,
+  "tau": 0.5,
+  "tasks": 40,
+  "reused": 12,
+  "correct": 12,
+  "wrong": 0,
+  "mean_lookup_ms": 1.4969165902584791
+ },
+ {
+  "dataset": "hosts",
+  "gate": true,
+  "tau": 0.6,
+  "tasks": 40,
+  "reused": 12,
+  "correct": 12,
+  "wrong": 0,
+  "mean_lookup_ms": 1.4928178396075964
+ },
+ {
+  "dataset": "hosts",
+  "gate": true,
+  "tau": 0.7,
+  "tasks": 40,
+  "reused": 12,
+  "correct": 12,
+  "wrong": 0,
+  "mean_lookup_ms": 1.4948744093999267
+ },
+ {
+  "dataset": "hosts",
+  "gate": true,
+  "tau": 0.8,
+  "tasks": 40,
+  "reused": 10,
+  "correct": 10,
+  "wrong": 0,
+  "mean_lookup_ms": 1.4935129089280963
+ },
+ {
+  "dataset": "hosts",
+  "gate": true,
+  "tau": 0.9,
+  "tasks": 40,
+  "reused": 7,
+  "correct": 7,
+  "wrong": 0,
+  "mean_lookup_ms": 1.472999807447195
+ },
+ {
+  "dataset": "hosts",
+  "gate": false,
+  "tau": 0.0,
+  "tasks": 40,
+  "reused": 40,
+  "correct": 10,
+  "wrong": 30,
+  "mean_lookup_ms": 1.6007962636649609
+ },
+ {
+  "dataset": "hosts",
+  "gate": false,
+  "tau": 0.1,
+  "tasks": 40,
+  "reused": 40,
+  "correct": 10,
+  "wrong": 30,
+  "mean_lookup_ms": 1.4665358001366258
+ },
+ {
+  "dataset": "hosts",
+  "gate": false,
+  "tau": 0.2,
+  "tasks": 40,
+  "reused": 37,
+  "correct": 10,
+  "wrong": 27,
+  "mean_lookup_ms": 1.4809892745688558
+ },
+ {
+  "dataset": "hosts",
+  "gate": false,
+  "tau": 0.3,
+  "tasks": 40,
+  "reused": 33,
+  "correct": 10,
+  "wrong": 23,
+  "mean_lookup_ms": 1.545951096341014
+ },
+ {
+  "dataset": "hosts",
+  "gate": false,
+  "tau": 0.4,
+  "tasks": 40,
+  "reused": 29,
+  "correct": 10,
+  "wrong": 19,
+  "mean_lookup_ms": 1.5362391248345375
+ },
+ {
+  "dataset": "hosts",
+  "gate": false,
+  "tau": 0.5,
+  "tasks": 40,
+  "reused": 26,
+  "correct": 10,
+  "wrong": 16,
+  "mean_lookup_ms": 1.6149871284142137
+ },
+ {
+  "dataset": "hosts",
+  "gate": false,
+  "tau": 0.6,
+  "tasks": 40,
+  "reused": 21,
+  "correct": 11,
+  "wrong": 10,
+  "mean_lookup_ms": 1.4646356692537665
+ },
+ {
+  "dataset": "hosts",
+  "gate": false,
+  "tau": 0.7,
+  "tasks": 40,
+  "reused": 19,
+  "correct": 11,
+  "wrong": 8,
+  "mean_lookup_ms": 1.5213070437312126
+ },
+ {
+  "dataset": "hosts",
+  "gate": false,
+  "tau": 0.8,
+  "tasks": 40,
+  "reused": 15,
+  "correct": 9,
+  "wrong": 6,
+  "mean_lookup_ms": 1.5416966984048486
+ },
+ {
+  "dataset": "hosts",
+  "gate": false,
+  "tau": 0.9,
+  "tasks": 40,
+  "reused": 9,
+  "correct": 7,
+  "wrong": 2,
+  "mean_lookup_ms": 1.529033645056188
+ },
+ {
+  "dataset": "hosts",
+  "gate": "key-only",
+  "tau": null,
+  "tasks": 40,
+  "reused": 16,
+  "correct": 16,
+  "wrong": 0
+ },
+ {
+  "dataset": "configs",
+  "gate": true,
+  "tau": 0.0,
+  "tasks": 40,
+  "reused": 13,
+  "correct": 13,
+  "wrong": 0,
+  "mean_lookup_ms": 1.7103377031162381
+ },
+ {
+  "dataset": "configs",
+  "gate": true,
+  "tau": 0.1,
+  "tasks": 40,
+  "reused": 13,
+  "correct": 13,
+  "wrong": 0,
+  "mean_lookup_ms": 1.5590743394568563
+ },
+ {
+  "dataset": "configs",
+  "gate": true,
+  "tau": 0.2,
+  "tasks": 40,
+  "reused": 13,
+  "correct": 13,
+  "wrong": 0,
+  "mean_lookup_ms": 1.5545643866062164
+ },
+ {
+  "dataset": "configs",
+  "gate": true,
+  "tau": 0.3,
+  "tasks": 40,
+  "reused": 11,
+  "correct": 11,
+  "wrong": 0,
+  "mean_lookup_ms": 1.5659320633858442
+ },
+ {
+  "dataset": "configs",
+  "gate": true,
+  "tau": 0.4,
+  "tasks": 40,
+  "reused": 11,
+  "correct": 11,
+  "wrong": 0,
+  "mean_lookup_ms": 1.5738899819552898
+ },
+ {
+  "dataset": "configs",
+  "gate": true,
+  "tau": 0.5,
+  "tasks": 40,
+  "reused": 10,
+  "correct": 10,
+  "wrong": 0,
+  "mean_lookup_ms": 1.5546848764643073
+ },
+ {
+  "dataset": "configs",
+  "gate": true,
+  "tau": 0.6,
+  "tasks": 40,
+  "reused": 9,
+  "correct": 9,
+  "wrong": 0,
+  "mean_lookup_ms": 1.565337530337274
+ },
+ {
+  "dataset": "configs",
+  "gate": true,
+  "tau": 0.7,
+  "tasks": 40,
+  "reused": 9,
+  "correct": 9,
+  "wrong": 0,
+  "mean_lookup_ms": 1.5588308684527874
+ },
+ {
+  "dataset": "configs",
+  "gate": true,
+  "tau": 0.8,
+  "tasks": 40,
+  "reused": 7,
+  "correct": 7,
+  "wrong": 0,
+  "mean_lookup_ms": 1.5854305354878306
+ },
+ {
+  "dataset": "configs",
+  "gate": true,
+  "tau": 0.9,
+  "tasks": 40,
+  "reused": 7,
+  "correct": 7,
+  "wrong": 0,
+  "mean_lookup_ms": 1.5629406785592437
+ },
+ {
+  "dataset": "configs",
+  "gate": false,
+  "tau": 0.0,
+  "tasks": 40,
+  "reused": 40,
+  "correct": 15,
+  "wrong": 25,
+  "mean_lookup_ms": 1.7126432387158275
+ },
+ {
+  "dataset": "configs",
+  "gate": false,
+  "tau": 0.1,
+  "tasks": 40,
+  "reused": 40,
+  "correct": 15,
+  "wrong": 25,
+  "mean_lookup_ms": 1.5648000640794635
+ },
+ {
+  "dataset": "configs",
+  "gate": false,
+  "tau": 0.2,
+  "tasks": 40,
+  "reused": 39,
+  "correct": 15,
+  "wrong": 24,
+  "mean_lookup_ms": 1.6428367467597127
+ },
+ {
+  "dataset": "configs",
+  "gate": false,
+  "tau": 0.3,
+  "tasks": 40,
+  "reused": 34,
+  "correct": 12,
+  "wrong": 22,
+  "mean_lookup_ms": 1.58425725530833
+ },
+ {
+  "dataset": "configs",
+  "gate": false,
+  "tau": 0.4,
+  "tasks": 40,
+  "reused": 28,
+  "correct": 11,
+  "wrong": 17,
+  "mean_lookup_ms": 1.578315650112927
+ },
+ {
+  "dataset": "configs",
+  "gate": false,
+  "tau": 0.5,
+  "tasks": 40,
+  "reused": 23,
+  "correct": 10,
+  "wrong": 13,
+  "mean_lookup_ms": 1.5611058799549937
+ },
+ {
+  "dataset": "configs",
+  "gate": false,
+  "tau": 0.6,
+  "tasks": 40,
+  "reused": 19,
+  "correct": 8,
+  "wrong": 11,
+  "mean_lookup_ms": 1.552455360069871
+ },
+ {
+  "dataset": "configs",
+  "gate": false,
+  "tau": 0.7,
+  "tasks": 40,
+  "reused": 19,
+  "correct": 8,
+  "wrong": 11,
+  "mean_lookup_ms": 1.5786216128617525
+ },
+ {
+  "dataset": "configs",
+  "gate": false,
+  "tau": 0.8,
+  "tasks": 40,
+  "reused": 10,
+  "correct": 7,
+  "wrong": 3,
+  "mean_lookup_ms": 1.6331029357388616
+ },
+ {
+  "dataset": "configs",
+  "gate": false,
+  "tau": 0.9,
+  "tasks": 40,
+  "reused": 8,
+  "correct": 7,
+  "wrong": 1,
+  "mean_lookup_ms": 1.6580221243202686
+ },
+ {
+  "dataset": "configs",
+  "gate": "key-only",
+  "tau": null,
+  "tasks": 40,
+  "reused": 14,
+  "correct": 14,
+  "wrong": 0
+ },
+ {
+  "dataset": "code",
+  "gate": true,
+  "tau": 0.0,
+  "tasks": 40,
+  "reused": 14,
+  "correct": 14,
+  "wrong": 0,
+  "mean_lookup_ms": 1.582837849855423
+ },
+ {
+  "dataset": "code",
+  "gate": true,
+  "tau": 0.1,
+  "tasks": 40,
+  "reused": 14,
+  "correct": 14,
+  "wrong": 0,
+  "mean_lookup_ms": 1.5067422296851873
+ },
+ {
+  "dataset": "code",
+  "gate": true,
+  "tau": 0.2,
+  "tasks": 40,
+  "reused": 14,
+  "correct": 14,
+  "wrong": 0,
+  "mean_lookup_ms": 1.4951358083635569
+ },
+ {
+  "dataset": "code",
+  "gate": true,
+  "tau": 0.3,
+  "tasks": 40,
+  "reused": 12,
+  "correct": 12,
+  "wrong": 0,
+  "mean_lookup_ms": 1.5937877353280783
+ },
+ {
+  "dataset": "code",
+  "gate": true,
+  "tau": 0.4,
+  "tasks": 40,
+  "reused": 12,
+  "correct": 12,
+  "wrong": 0,
+  "mean_lookup_ms": 1.5070468420162797
+ },
+ {
+  "dataset": "code",
+  "gate": true,
+  "tau": 0.5,
+  "tasks": 40,
+  "reused": 12,
+  "correct": 12,
+  "wrong": 0,
+  "mean_lookup_ms": 1.5104724327102304
+ },
+ {
+  "dataset": "code",
+  "gate": true,
+  "tau": 0.6,
+  "tasks": 40,
+  "reused": 11,
+  "correct": 11,
+  "wrong": 0,
+  "mean_lookup_ms": 1.4942941954359412
+ },
+ {
+  "dataset": "code",
+  "gate": true,
+  "tau": 0.7,
+  "tasks": 40,
+  "reused": 8,
+  "correct": 8,
+  "wrong": 0,
+  "mean_lookup_ms": 1.5042123151943088
+ },
+ {
+  "dataset": "code",
+  "gate": true,
+  "tau": 0.8,
+  "tasks": 40,
+  "reused": 8,
+  "correct": 8,
+  "wrong": 0,
+  "mean_lookup_ms": 1.515708095394075
+ },
+ {
+  "dataset": "code",
+  "gate": true,
+  "tau": 0.9,
+  "tasks": 40,
+  "reused": 6,
+  "correct": 6,
+  "wrong": 0,
+  "mean_lookup_ms": 1.5728258760645986
+ },
+ {
+  "dataset": "code",
+  "gate": false,
+  "tau": 0.0,
+  "tasks": 40,
+  "reused": 40,
+  "correct": 13,
+  "wrong": 27,
+  "mean_lookup_ms": 1.6463594743981957
+ },
+ {
+  "dataset": "code",
+  "gate": false,
+  "tau": 0.1,
+  "tasks": 40,
+  "reused": 40,
+  "correct": 13,
+  "wrong": 27,
+  "mean_lookup_ms": 1.5088029205799103
+ },
+ {
+  "dataset": "code",
+  "gate": false,
+  "tau": 0.2,
+  "tasks": 40,
+  "reused": 40,
+  "correct": 13,
+  "wrong": 27,
+  "mean_lookup_ms": 1.476009120233357
+ },
+ {
+  "dataset": "code",
+  "gate": false,
+  "tau": 0.3,
+  "tasks": 40,
+  "reused": 40,
+  "correct": 13,
+  "wrong": 27,
+  "mean_lookup_ms": 1.585813076235354
+ },
+ {
+  "dataset": "code",
+  "gate": false,
+  "tau": 0.4,
+  "tasks": 40,
+  "reused": 34,
+  "correct": 12,
+  "wrong": 22,
+  "mean_lookup_ms": 1.5460969880223274
+ },
+ {
+  "dataset": "code",
+  "gate": false,
+  "tau": 0.5,
+  "tasks": 40,
+  "reused": 30,
+  "correct": 12,
+  "wrong": 18,
+  "mean_lookup_ms": 1.5071569476276636
+ },
+ {
+  "dataset": "code",
+  "gate": false,
+  "tau": 0.6,
+  "tasks": 40,
+  "reused": 24,
+  "correct": 11,
+  "wrong": 13,
+  "mean_lookup_ms": 1.4904994750395417
+ },
+ {
+  "dataset": "code",
+  "gate": false,
+  "tau": 0.7,
+  "tasks": 40,
+  "reused": 15,
+  "correct": 8,
+  "wrong": 7,
+  "mean_lookup_ms": 1.5033780597150326
+ },
+ {
+  "dataset": "code",
+  "gate": false,
+  "tau": 0.8,
+  "tasks": 40,
+  "reused": 12,
+  "correct": 8,
+  "wrong": 4,
+  "mean_lookup_ms": 1.4896686421707273
+ },
+ {
+  "dataset": "code",
+  "gate": false,
+  "tau": 0.9,
+  "tasks": 40,
+  "reused": 8,
+  "correct": 6,
+  "wrong": 2,
+  "mean_lookup_ms": 1.494156988337636
+ },
+ {
+  "dataset": "code",
+  "gate": "key-only",
+  "tau": null,
+  "tasks": 40,
+  "reused": 16,
+  "correct": 16,
+  "wrong": 0
+ },
+ {
+  "dataset": "logs",
+  "gate": true,
+  "tau": 0.0,
+  "tasks": 40,
+  "reused": 13,
+  "correct": 13,
+  "wrong": 0,
+  "mean_lookup_ms": 1.7568954732269049
+ },
+ {
+  "dataset": "logs",
+  "gate": true,
+  "tau": 0.1,
+  "tasks": 40,
+  "reused": 13,
+  "correct": 13,
+  "wrong": 0,
+  "mean_lookup_ms": 1.6753151779994369
+ },
+ {
+  "dataset": "logs",
+  "gate": true,
+  "tau": 0.2,
+  "tasks": 40,
+  "reused": 12,
+  "correct": 12,
+  "wrong": 0,
+  "mean_lookup_ms": 1.675305562093854
+ },
+ {
+  "dataset": "logs",
+  "gate": true,
+  "tau": 0.3,
+  "tasks": 40,
+  "reused": 10,
+  "correct": 10,
+  "wrong": 0,
+  "mean_lookup_ms": 1.6619291622191668
+ },
+ {
+  "dataset": "logs",
+  "gate": true,
+  "tau": 0.4,
+  "tasks": 40,
+  "reused": 10,
+  "correct": 10,
+  "wrong": 0,
+  "mean_lookup_ms": 1.6884195851162076
+ },
+ {
+  "dataset": "logs",
+  "gate": true,
+  "tau": 0.5,
+  "tasks": 40,
+  "reused": 10,
+  "correct": 10,
+  "wrong": 0,
+  "mean_lookup_ms": 1.6746517270803452
+ },
+ {
+  "dataset": "logs",
+  "gate": true,
+  "tau": 0.6,
+  "tasks": 40,
+  "reused": 9,
+  "correct": 9,
+  "wrong": 0,
+  "mean_lookup_ms": 1.6690960386767983
+ },
+ {
+  "dataset": "logs",
+  "gate": true,
+  "tau": 0.7,
+  "tasks": 40,
+  "reused": 8,
+  "correct": 8,
+  "wrong": 0,
+  "mean_lookup_ms": 1.662179734557867
+ },
+ {
+  "dataset": "logs",
+  "gate": true,
+  "tau": 0.8,
+  "tasks": 40,
+  "reused": 7,
+  "correct": 7,
+  "wrong": 0,
+  "mean_lookup_ms": 1.6638755332678556
+ },
+ {
+  "dataset": "logs",
+  "gate": true,
+  "tau": 0.9,
+  "tasks": 40,
+  "reused": 6,
+  "correct": 6,
+  "wrong": 0,
+  "mean_lookup_ms": 1.7016159370541573
+ },
+ {
+  "dataset": "logs",
+  "gate": false,
+  "tau": 0.0,
+  "tasks": 40,
+  "reused": 40,
+  "correct": 11,
+  "wrong": 29,
+  "mean_lookup_ms": 1.8286778591573238
+ },
+ {
+  "dataset": "logs",
+  "gate": false,
+  "tau": 0.1,
+  "tasks": 40,
+  "reused": 40,
+  "correct": 11,
+  "wrong": 29,
+  "mean_lookup_ms": 1.671316009014845
+ },
+ {
+  "dataset": "logs",
+  "gate": false,
+  "tau": 0.2,
+  "tasks": 40,
+  "reused": 38,
+  "correct": 10,
+  "wrong": 28,
+  "mean_lookup_ms": 1.7548707546666265
+ },
+ {
+  "dataset": "logs",
+  "gate": false,
+  "tau": 0.3,
+  "tasks": 40,
+  "reused": 33,
+  "correct": 9,
+  "wrong": 24,
+  "mean_lookup_ms": 1.6665732022374868
+ },
+ {
+  "dataset": "logs",
+  "gate": false,
+  "tau": 0.4,
+  "tasks": 40,
+  "reused": 27,
+  "correct": 9,
+  "wrong": 18,
+  "mean_lookup_ms": 1.6662782989442348
+ },
+ {
+  "dataset": "logs",
+  "gate": false,
+  "tau": 0.5,
+  "tasks": 40,
+  "reused": 27,
+  "correct": 9,
+  "wrong": 18,
+  "mean_lookup_ms": 1.660705218091607
+ },
+ {
+  "dataset": "logs",
+  "gate": false,
+  "tau": 0.6,
+  "tasks": 40,
+  "reused": 20,
+  "correct": 8,
+  "wrong": 12,
+  "mean_lookup_ms": 1.6714462079107761
+ },
+ {
+  "dataset": "logs",
+  "gate": false,
+  "tau": 0.7,
+  "tasks": 40,
+  "reused": 13,
+  "correct": 8,
+  "wrong": 5,
+  "mean_lookup_ms": 1.6804533079266548
+ },
+ {
+  "dataset": "logs",
+  "gate": false,
+  "tau": 0.8,
+  "tasks": 40,
+  "reused": 10,
+  "correct": 7,
+  "wrong": 3,
+  "mean_lookup_ms": 1.714703463949263
+ },
+ {
+  "dataset": "logs",
+  "gate": false,
+  "tau": 0.9,
+  "tasks": 40,
+  "reused": 7,
+  "correct": 6,
+  "wrong": 1,
+  "mean_lookup_ms": 1.672563562169671
+ },
+ {
+  "dataset": "logs",
+  "gate": "key-only",
+  "tau": null,
+  "tasks": 40,
+  "reused": 14,
+  "correct": 14,
+  "wrong": 0
+ }
+]

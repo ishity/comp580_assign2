@@ -446,6 +446,8 @@ def cmd_report(args):
             handle.write("\n".join(lines) + "\n")
         macros["RouteOther"] = str(sum(route_of(r) != "gemini" for c in CONFIG_ORDER
                                        for d in datasets for r in by[c][d]))
+        macros["RouteOtherRuns"] = str(sum(route_of(r) != "gemini" and not r["reused"]
+                                           for c in CONFIG_ORDER for d in datasets for r in by[c][d]))
     with open(os.path.join(FIGURES, "numbers.tex"), "w") as handle:
         for k, v in sorted(macros.items()):
             handle.write("\\newcommand{\\num%s}{%s}\n" % (k, v))
