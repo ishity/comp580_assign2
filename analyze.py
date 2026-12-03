@@ -320,12 +320,14 @@ def cmd_report(args):
             macros["Cut" + name] = "%.1f" % (100 * (1 - a["input"] / ALL["baseline"]["input"]))
             macros["CallCut" + name] = "%.1f" % (100 * (1 - a["tool_calls"] / ALL["baseline"]["tool_calls"]))
             macros["TimeCut" + name] = "%.1f" % (100 * (1 - a["time"] / ALL["baseline"]["time"]))
+            macros["Inc" + name] = "%.1f" % (100 * (a["input"] / ALL["baseline"]["input"] - 1))
+            macros["TimeInc" + name] = "%.1f" % (100 * (a["time"] / ALL["baseline"]["time"] - 1))
     macros["Tasks"] = str(ALL["baseline"]["n"])
     macros["Limit"] = str(args.limit)
     reused_rows = [r for c in ("task", "both") for d in datasets for r in by[c][d] if r["reused"]]
     macros["ReuseWrong"] = str(sum(not r["pass"] for r in reused_rows))
     macros["ReuseTotal"] = str(len(reused_rows))
-    macros["ReqPerRun"] = "%.0f" % (ALL["baseline"]["requests"] / ALL["baseline"]["n"])
+    macros["ReqPerRun"] = "%.0f" % (sum(a["requests"] for a in ALL.values()) / sum(a["ran"] for a in ALL.values()))
     for c in ("content", "both"):  # online content reuse, over the runs where the agent ran
         runs = [r for d in datasets for r in by[c][d] if not r["reused"]]
         name = "On" + c.capitalize()
